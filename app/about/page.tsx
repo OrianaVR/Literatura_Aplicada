@@ -30,9 +30,11 @@ export default function AboutPage() {
           "La RILA es una plataforma dedicada a la investigación y análisis de cómo la literatura se aplica en contextos contemporáneos.",
         sections: [],
         members: [
-          { name: "Dr. Juan Pérez", role: "Director General", image: "/director-literatura.jpg" },
-          { name: "Dra. María García", role: "Coordinadora de Investigación", image: "/coordinadora.jpg" },
-          { name: "Prof. Carlos López", role: "Asesor Académico", image: "/profesor.png" },
+          { name: "Dr. Juan Pablo Pino Posada, ", role: "Universidad EAFIT", image: "" },
+          { name: "Dr. Daniel Clavijo Tavera, ", role: "Universidad EAFIT", image: "" },
+          { name: "Matilda Lara Viana,", role: "Universidad EAFIT", image: "" },
+          { name: "Luisa Fernanda Montoya,", role: "Universidad EAFIT", image: "" },
+
         ],
         media: [],
       })

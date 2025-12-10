@@ -1,30 +1,30 @@
-[00:00:04.141] Server  LOG     
-[00:00:04.142] Server  LOG        We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
-[00:00:04.142] Server  LOG        The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
-
-[00:00:04.146] Server  LOG        	- include was updated to add '.next/dev/types/**/*.ts'
-[00:00:04.149] Server  LOG     
-[00:00:04.151] Server  LOG        The following mandatory changes were made to your tsconfig.json:
-
-[00:00:04.154] Server  LOG        	- jsx was set to react-jsx (next.js uses the React automatic runtime)
-[00:00:04.156] Server  LOG     
-[00:00:06.201] Server  LOG      ✓ Ready in 4.7s
-[00:00:54.839] Server  LOG      ○ Compiling / ...
-[00:01:21.821] Server  WARN     ⚠ Cross origin request detected from 192.168.1.12 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+[00:00:04.795] Server  LOG      ✓ Ready in 3.2s
+[00:00:05.287] Server  WARN     ⚠ Cross origin request detected from 192.168.1.12 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
 Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
-[00:01:21.982] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:24.672] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:01:24.672] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:01:24.672] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.12:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765319351966}
-[00:09:31.311] Server  LOG      ✓ Compiled in 2.4s
-[00:09:50.753] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:09:51.129] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:09:51.129] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:09:51.129] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.12:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765319859017}
-[00:13:18.296] Server  LOG      ✓ Compiled in 4.7s
-[00:13:51.709] Server  LOG      ✓ Compiled in 1739ms
-[00:17:07.661] Server  LOG      ✓ Compiled in 4.4s
-[00:18:14.791] Server  LOG      ✓ Compiled in 2.3s
-[00:18:23.128] Server  LOG      ○ Compiling /proyectos ...
-[00:18:37.857] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/proyectos color: rgb(120, 120, 120) color: inherit {"dp":"/proyectos","o":"http://192.168.1.12:3000/proyectos","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765320385706}
-[00:19:31.200] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.12:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765320439086}
+[00:00:09.319] Server  LOG      ○ Compiling / ...
+[00:00:25.382] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:26.244] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:26.244] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:26.244] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.12:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765325226273}
+[00:02:27.409] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:02:27.753] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:02:27.754] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:02:27.754] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.12:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765325348044}
+[00:04:33.224] Server  LOG      ✓ Compiled in 941ms
+[00:07:37.645] Server  LOG      ✓ Compiled in 10.3s
+[00:08:14.046] Server  LOG      ○ Compiling /about ...
+[00:08:19.195] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/about color: rgb(120, 120, 120) color: inherit {"dp":"/about","o":"http://192.168.1.12:3000/about","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765325699451}
+[00:12:41.893] Server  LOG      ✓ Compiled in 3.4s
+[00:14:06.984] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:14:06.984] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:14:06.984] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/about","route":"/about"}
+[00:14:06.984] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/about color: rgb(120, 120, 120) color: inherit {"dp":"/about","o":"http://192.168.1.12:3000/about","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765326047290}
+[00:16:00.013] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:16:00.217] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:16:00.217] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/about","route":"/about"}
+[00:16:00.217] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/about color: rgb(120, 120, 120) color: inherit {"dp":"/about","o":"http://192.168.1.12:3000/about","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765326160382}
+[00:16:12.199] Server  LOG      ✓ Compiled in 2s
+[00:16:21.567] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:16:21.863] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:16:21.863] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/about","route":"/about"}
+[00:16:21.863] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.12:3000/about color: rgb(120, 120, 120) color: inherit {"dp":"/about","o":"http://192.168.1.12:3000/about","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765326181963}

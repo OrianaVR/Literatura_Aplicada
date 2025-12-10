@@ -17,7 +17,7 @@ export default function Home() {
 
       <main className="min-h-screen">
         {/* Hero Section */}
-        <section className="py-32 text-center px-6">
+        <section className="py-32 text-center px-6 h-screen">
           <div className="max-w-3xl mx-auto">
             <h1
               className="text-6xl md:text-7xl font-bold mb-6 leading-tight"
@@ -25,22 +25,45 @@ export default function Home() {
             >
               Red Internacional de Literatura Aplicada
             </h1>
-            <p
-              className="text-lg md:text-xl mb-12 leading-relaxed opacity-75"
-              style={{ fontFamily: theme.bodyFont, color: theme.textColor }}
-            >
-              Un escenario académico de conversación, investigación y acción alrededor de las posibilidades de incidencia de la literatura.            </p>
+
+           
+
             <button
-              className="px-8 py-3 text-base font-medium transition-all hover:opacity-80 rounded-sm shadow-sm hover:shadow-md"
+              className="px-8 py-3 text-base font-medium transition-all  animate-pulse"
               style={{
-                backgroundColor: theme.vibrantColor,
-                color: "#fff",
+                color: "#000000ff",
               }}
             >
               Explorar
             </button>
+
+
           </div>
         </section>
+         {/* NUEVO BLOQUE: OBJETIVO / PROPÓSITO */}
+            <div
+              className="p-8 rounded-lg shadow-md mb-12 mx-auto text-left max-w-3xl"
+              style={{
+                backgroundColor: `${theme.primaryColor}10`,
+                borderLeft: `6px solid ${theme.vibrantColor}`,
+                fontFamily: theme.bodyFont,
+              }}
+            >
+              <h2
+                className="text-3xl font-bold mb-4"
+                style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
+              >
+                Nuestro propósito
+              </h2>
+
+              <p className="mb-4 opacity-80" style={{ color: theme.textColor, lineHeight: "1.7" }}>
+                Queremos fortalecer la incidencia de la literatura en el mundo práctico, a partir de la consolidación de un escenario académico de trabajo colaborativo, reflexión teórica y crítica e intercambio de experiencias en torno a la literatura aplicada.
+              </p>
+
+              <p className="opacity-80" style={{ color: theme.textColor, lineHeight: "1.7" }}>
+                Entendemos la literatura aplicada como un conjunto de prácticas en las que se acude al acervo de obras y recursos literarios con el propósito, conscientemente instrumental, de ocasionar transformaciones en los sujetos, de manera intencionada y relativizando, más que excluyendo, el desinterés constitutivo de la experiencia estética.
+              </p>
+            </div>
 
         {/* Featured Sections */}
         <section className="py-24 px-6 bg-opacity-5" style={{ backgroundColor: `${theme.primaryColor}08` }}>
@@ -49,17 +72,20 @@ export default function Home() {
               {[
                 {
                   title: "Proyectos de literatura aplicada",
-                  description: "Explora una serie de proyectos alrededor del mundo que buscan, a través de las prácticas literarias, transformar las subjetividades y las colectividades.",
+                  description:
+                    "Explora una serie de proyectos alrededor del mundo que buscan, a través de las prácticas literarias, transformar las subjetividades y las colectividades.",
                   icon: "📚",
                 },
                 {
                   title: "Producción académica",
-                  description: "Explora una selección de publicaciones académicas en torno a la teoría y la conceptualización de la literatura aplicada y la evaluación de las prácticas literarias empleadas para distintos propósitos de la actividad humana. ",
+                  description:
+                    "Explora una selección de publicaciones académicas en torno a la teoría y la conceptualización de la literatura aplicada y la evaluación de las prácticas literarias empleadas para distintos propósitos de la actividad humana.",
                   icon: "📖",
                 },
                 {
                   title: "Actividades de la Red",
-                  description: "Trabajamos colaborativamente a partir del intercambio de conocimiento y de experiencias para ampliar la comprensión y fortalecer las posibilidades de incidencia de la literatura. ",
+                  description:
+                    "Trabajamos colaborativamente a partir del intercambio de conocimiento y de experiencias para ampliar la comprensión y fortalecer las posibilidades de incidencia de la literatura.",
                   icon: "🌍",
                 },
               ].map((item, i) => (
