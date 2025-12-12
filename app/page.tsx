@@ -2,10 +2,17 @@
 
 import { Navbar } from "@/components/navbar"
 import { useTheme } from "@/components/theme-provider"
+import { ArrowDown } from "lucide-react"
+
 import Link from "next/link"
 
 export default function Home() {
   const { theme, isLoaded } = useTheme()
+
+  const scrollToNext = () => {
+    const nextSection = document.querySelector('section:nth-of-type(2)')
+    nextSection?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   if (!isLoaded) {
     return <div style={{ backgroundColor: "#faf8f6", minHeight: "100vh" }} />
@@ -17,28 +24,47 @@ export default function Home() {
 
       <main className="min-h-screen">
         {/* Hero Section */}
-        <section className="py-32 text-center px-6 h-screen">
-          <div className="max-w-3xl mx-auto">
-            <h1
-              className="text-6xl md:text-7xl font-bold mb-6 leading-tight"
-              style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
-            >
-              Red Internacional de Literatura Aplicada
-            </h1>
+              <section className="relative w-full py-24 md:py-32 lg:py-40">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8">
+          {/* Decorative line accent */}
+          <div className="absolute left-0 top-0 h-px w-32 bg-gradient-to-r from-accent to-transparent opacity-60"></div>
 
-           
+          {/* Main Content */}
+          <div className="flex flex-col items-center justify-center space-y-12 text-center max-w-4xl mx-auto">
+            {/* Logo and title exact as in the image */}
+            <div className="space-y-8">
+              {/* Title Section - Exactly as in the reference image */}
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif tracking-tight text-foreground">
+                <span className="block font-normal">Red internacional</span>
+                <span className="block italic font-normal">
+                  de <span className="font-bold not-italic">literatura</span>
+                </span>
+                <span className="block font-bold">aplicada</span>
+              </h1>
+            </div>
 
+            {/* Subtitle / Description */}
+            <div className="max-w-2xl">
+              <p className="text-lg md:text-xl leading-relaxed text-foreground/80">
+                Un escenario académico de conversación, investigación y acción alrededor de las posibilidades de
+                incidencia de la literatura.
+              </p>
+            </div>
+
+            
+          <div className=" lg:mt-24 flex justify-center">
             <button
-              className="px-8 py-3 text-base font-medium transition-all  animate-pulse"
-              style={{
-                color: "#000000ff",
-              }}
+              onClick={scrollToNext}
+              className="group flex flex-col items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              Explorar
+              <span className="font-mono tracking-wider uppercase text-xs">Descubrir más</span>
+              <ArrowDown className="h-4 w-4 animate-bounce" />
             </button>
-
-
           </div>
+          </div>
+
+
+        </div>
         </section>
          {/* NUEVO BLOQUE: OBJETIVO / PROPÓSITO */}
             <div
@@ -74,19 +100,19 @@ export default function Home() {
                   title: "Proyectos de literatura aplicada",
                   description:
                     "Explora una serie de proyectos alrededor del mundo que buscan, a través de las prácticas literarias, transformar las subjetividades y las colectividades.",
-                  icon: "📚",
+                  
                 },
                 {
                   title: "Producción académica",
                   description:
                     "Explora una selección de publicaciones académicas en torno a la teoría y la conceptualización de la literatura aplicada y la evaluación de las prácticas literarias empleadas para distintos propósitos de la actividad humana.",
-                  icon: "📖",
+                  
                 },
                 {
                   title: "Actividades de la Red",
                   description:
                     "Trabajamos colaborativamente a partir del intercambio de conocimiento y de experiencias para ampliar la comprensión y fortalecer las posibilidades de incidencia de la literatura.",
-                  icon: "🌍",
+                  
                 },
               ].map((item, i) => (
                 <div
@@ -96,7 +122,6 @@ export default function Home() {
                     borderColor: `${theme.vibrantColor}40`,
                   }}
                 >
-                  <div className="text-4xl mb-4">{item.icon}</div>
                   <h3
                     className="text-2xl font-bold mb-3"
                     style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
@@ -122,7 +147,7 @@ export default function Home() {
               Únete a la red
             </h2>
             <p className="text-lg mb-8 opacity-75" style={{ fontFamily: theme.bodyFont, color: theme.textColor }}>
-              Sé parte de una comunidad global de investigadores y entusiastas de la literatura aplicada
+              Contáctanos y haz parte de la Red Internacional de Literatura Aplicada.
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
               <Link
@@ -133,7 +158,7 @@ export default function Home() {
                   color: "#fff",
                 }}
               >
-                Ver Proyectos
+                Proyectos
               </Link>
               <Link
                 href="/produccion"
@@ -143,7 +168,7 @@ export default function Home() {
                   color: theme.vibrantColor,
                 }}
               >
-                Ver Producciones
+                Producciones
               </Link>
 
               <Link
@@ -154,7 +179,7 @@ export default function Home() {
                   color: "#fff",
                 }}
               >
-                Ver Actividades
+               Actividades
               </Link>
             </div>
           </div>

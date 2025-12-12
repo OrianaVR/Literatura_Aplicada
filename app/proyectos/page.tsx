@@ -28,7 +28,7 @@ export default function ProyectosPage() {
   const [pageContent, setPageContent] = useState<PageContent>({
     title: "Proyectos de Literatura Aplicada",
     description: "Conoce nuestros proyectos pedagógicos, terapéuticos y sociopolíticos.",
-    categories: ["Proyectos Pedagógicos", "Proyectos Terapéuticos", "Proyectos Sociopolíticos", "Selección Preliminar"],
+    categories: ["Proyectos Pedagógicos", "Proyectos Terapéuticos", "Proyectos Sociopolíticos"],
     items: [
       {
         id: "1",
@@ -68,7 +68,7 @@ export default function ProyectosPage() {
   const filteredProjects = selectedCategory ? projects.filter((p) => p.category === selectedCategory) : projects
 
   return (
-    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor }}>
+    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
       <Navbar />
 
       <main className="min-h-screen py-16 px-6">

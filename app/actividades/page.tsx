@@ -19,7 +19,6 @@ interface Activity {
 interface PageContent {
   title: string
   description: string
-  categories?: string[]
   items?: Activity[]
 }
 
@@ -28,7 +27,6 @@ export default function ActividadesPage() {
   const [pageContent, setPageContent] = useState<PageContent>({
     title: "Actividades de la Red",
     description: "Jornadas, coloquios y eventos realizados por nuestra red internacional.",
-    categories: ["Jornadas", "Coloquios", "Encuentros", "Seminarios"],
     items: [
       {
         id: "1",
@@ -43,7 +41,7 @@ export default function ActividadesPage() {
       },
     ],
   })
-  const [selectedCategory, setSelectedCategory] = useState<string>("")
+  // Eliminado: const [selectedCategory, setSelectedCategory] = useState<string>("")
 
   useEffect(() => {
     if (isLoaded && typeof window !== "undefined") {
@@ -64,13 +62,10 @@ export default function ActividadesPage() {
   }
 
   const activities = pageContent.items || []
-  const categories = pageContent.categories || []
-  const filteredActivities = selectedCategory ? activities.filter((a) => a.category === selectedCategory) : activities
 
   return (
-    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor }}>
+    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
       <Navbar />
-
       <main className="min-h-screen py-16 px-6">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
@@ -81,43 +76,10 @@ export default function ActividadesPage() {
             >
               {pageContent.title}
             </h1>
-            <p className="text-lg max-w-2xl opacity-70" style={{ color: theme.textColor }}>
-              {pageContent.description}
-            </p>
           </div>
-
-          {/* Category Filter */}
-          {categories.length > 0 && (
-            <div className="mb-12 flex flex-wrap gap-3">
-              <button
-                onClick={() => setSelectedCategory("")}
-                className="px-6 py-2 rounded-sm font-medium transition-all"
-                style={{
-                  backgroundColor: selectedCategory === "" ? theme.vibrantColor : `${theme.primaryColor}15`,
-                  color: selectedCategory === "" ? "#fff" : theme.primaryColor,
-                }}
-              >
-                Todos
-              </button>
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
-                  className="px-6 py-2 rounded-sm font-medium transition-all"
-                  style={{
-                    backgroundColor: selectedCategory === cat ? theme.vibrantColor : `${theme.primaryColor}15`,
-                    color: selectedCategory === cat ? "#fff" : theme.primaryColor,
-                  }}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          )}
-
           {/* Activities Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {filteredActivities.map((activity) => (
+            {activities.map((activity) => (
               <div
                 key={activity.id}
                 className="rounded-sm overflow-hidden border transition-all hover:shadow-lg"
@@ -137,11 +99,6 @@ export default function ActividadesPage() {
                   >
                     {activity.name}
                   </h3>
-                  {activity.organization && (
-                    <p className="text-sm opacity-70" style={{ color: theme.textColor }}>
-                      {activity.organization}
-                    </p>
-                  )}
                   <p style={{ color: theme.textColor }}>{activity.description}</p>
                   <div className="flex flex-wrap gap-2 text-sm opacity-70">
                     {activity.date && <span>{activity.date}</span>}
@@ -166,17 +123,15 @@ export default function ActividadesPage() {
               </div>
             ))}
           </div>
-
-          {filteredActivities.length === 0 && (
+          {activities.length === 0 && (
             <div className="text-center py-12">
               <p className="text-lg opacity-60" style={{ color: theme.textColor }}>
-                No hay actividades en esta categoría
+                No hay actividades registradas
               </p>
             </div>
           )}
         </div>
       </main>
-
       {/* Footer */}
       <footer
         className="py-12 px-6 border-t mt-20"
@@ -191,6 +146,9 @@ export default function ActividadesPage() {
           </p>
         </div>
       </footer>
+      {/* Cierre correcto del div principal */}
     </div>
   )
+  
 }
+

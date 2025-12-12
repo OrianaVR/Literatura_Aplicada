@@ -2,7 +2,7 @@
     script: typeof document === "object" ? document.currentScript : undefined,
     chunks: [
   "static/chunks/_49de8706._.js",
-  "static/chunks/node_modules_next_dist_02409dcd._.js"
+  "static/chunks/node_modules_8342ee23._.js"
 ],
     source: "dynamic"
 });

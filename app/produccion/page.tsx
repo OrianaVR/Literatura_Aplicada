@@ -28,7 +28,7 @@ export default function ProduccionPage() {
   const [pageContent, setPageContent] = useState<PageContent>({
     title: "Producción Académica",
     description: "Publicaciones, investigaciones y documentos académicos de nuestra red.",
-    categories: ["Artículos", "Libros", "Ensayos", "Investigaciones"],
+    categories: ["Artículos", "Capítulos", "Libros", "Divulgaciones"],
     items: [
       {
         id: "1",
@@ -68,7 +68,7 @@ export default function ProduccionPage() {
   const filteredDocuments = selectedCategory ? documents.filter((d) => d.category === selectedCategory) : documents
 
   return (
-    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor }}>
+    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
       <Navbar />
 
       <main className="min-h-screen py-16 px-6">

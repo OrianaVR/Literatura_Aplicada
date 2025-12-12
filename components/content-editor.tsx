@@ -63,20 +63,7 @@ export function ContentEditor() {
       ],
       media: [],
     },
-    publicaciones: {
-      title: "Publicaciones",
-      description: "Explora nuestra colección de publicaciones académicas sobre literatura aplicada.",
-      sections: [],
-      members: [],
-      media: [],
-    },
-    eventos: {
-      title: "Eventos",
-      description: "Próximos eventos, conferencias y seminarios de la red.",
-      sections: [],
-      members: [],
-      media: [],
-    },
+
     proyectos: {
       title: "Proyectos de Literatura Aplicada",
       description: "Conoce nuestros proyectos pedagógicos, terapéuticos y sociopolíticos.",
@@ -87,7 +74,6 @@ export function ContentEditor() {
         "Proyectos Pedagógicos",
         "Proyectos Terapéuticos",
         "Proyectos Sociopolíticos",
-        "Selección Preliminar",
       ],
       items: [
         {
@@ -109,13 +95,14 @@ export function ContentEditor() {
       sections: [],
       members: [],
       media: [],
-      categories: ["Artículos", "Libros", "Ensayos", "Investigaciones", "Selección Preliminar"],
+      categories: ["Artículos", "Libros", "Ensayos", "Investigaciones"],
       items: [
         {
           id: "1",
           name: "Demencia en las mentes de los personajes y los lectores",
           author: "Arts & Humanities Research Council",
           summary: "Estudio sobre cómo la literatura refleja y explora la demencia.",
+          description: "Estudio sobre cómo la literatura refleja y explora la demencia.",
           date: "2023",
           country: "Reino Unido",
           link: "https://example.com",

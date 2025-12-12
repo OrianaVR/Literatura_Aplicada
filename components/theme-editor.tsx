@@ -21,12 +21,14 @@ export function ThemeEditor() {
   ]
 
   const fontOptions = [
+    { label: "IBM Plex Serif (global)", value: '"IBM Plex Serif", serif' },
     { label: "Playfair Display", value: "Playfair Display, serif" },
     { label: "Georgia", value: "Georgia, serif" },
     { label: "Cormorant Garamond", value: "Cormorant Garamond, serif" },
   ]
 
   const bodyFontOptions = [
+    { label: "Space Grotesk (global)", value: '"Space Grotesk"' },
     { label: "Inter", value: "Inter, system-ui, sans-serif" },
     { label: "System UI", value: "system-ui, sans-serif" },
     { label: "Georgia", value: "Georgia, serif" },
@@ -155,11 +157,11 @@ export function ThemeEditor() {
       >
         <h3
           className="text-2xl font-bold mb-4"
-          style={{ fontFamily: localTheme.headingFont, color: theme.primaryColor }}
+          style={{ fontFamily: localTheme.headingFont || theme.headingFont, color: theme.primaryColor }}
         >
           Vista previa de título
         </h3>
-        <p className="text-base leading-relaxed" style={{ fontFamily: localTheme.bodyFont, color: theme.textColor }}>
+        <p className="text-base leading-relaxed" style={{ fontFamily: localTheme.bodyFont || theme.bodyFont, color: theme.textColor }}>
           Este es un párrafo de vista previa con la tipografía y colores que has seleccionado. Verás cómo se vería en la
           página principal.
         </p>

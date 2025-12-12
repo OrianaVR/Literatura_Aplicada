@@ -15,14 +15,14 @@ export interface ThemeConfig {
 }
 
 const defaultTheme: ThemeConfig = {
-  primaryColor: "#3d4c4f",
-  secondaryColor: "#2d4a5e",
+  primaryColor: "#2B2B2B",
+  secondaryColor: "#2B2B2B",
   accentColor: "#a89878",
-  vibrantColor: "#d97757",
-  backgroundColor: "#faf8f6",
-  textColor: "#2b2b2b",
-  headingFont: "Playfair Display, serif",
-  bodyFont: "Inter, system-ui, sans-serif",
+  vibrantColor: "#d97706",
+  backgroundColor: "#fff6e7",
+  textColor: "#2B2B2B",
+  headingFont: '"IBM Plex Serif", serif',
+  bodyFont: '"Space Grotesk"',
 }
 
 interface ThemeContextType {

@@ -25,9 +25,8 @@ export default function AboutPage() {
       setPageData(parsed.about)
     } else {
       setPageData({
-        title: "Acerca de nosotros",
-        description:
-          "La RILA es una plataforma dedicada a la investigación y análisis de cómo la literatura se aplica en contextos contemporáneos.",
+        title: "Integrantes de la Red Internacional de Literatura Aplicada",
+        description: "",
         sections: [],
         members: [
           { name: "Dr. Juan Pablo Pino Posada, ", role: "Universidad EAFIT", image: "" },
@@ -70,12 +69,6 @@ export default function AboutPage() {
           {/* Members Section */}
           {pageData.members && pageData.members.length > 0 && (
             <div className="mb-20">
-              <h2
-                className="text-4xl font-bold mb-12"
-                style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
-              >
-                Nuestro Equipo
-              </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {pageData.members.map((member, i) => (
                   <div
