@@ -15,14 +15,14 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 "use client";
 ;
 const defaultTheme = {
-    primaryColor: "#3d4c4f",
-    secondaryColor: "#2d4a5e",
+    primaryColor: "#2B2B2B",
+    secondaryColor: "#2B2B2B",
     accentColor: "#a89878",
-    vibrantColor: "#d97757",
-    backgroundColor: "#faf8f6",
-    textColor: "#2b2b2b",
-    headingFont: "Playfair Display, serif",
-    bodyFont: "Inter, system-ui, sans-serif"
+    vibrantColor: "#d97706",
+    backgroundColor: "#fff6e7",
+    textColor: "#2B2B2B",
+    headingFont: '"IBM Plex Serif", serif',
+    bodyFont: '"Space Grotesk"'
 };
 const ThemeContext = /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createContext"])(undefined);
 function ThemeProvider({ children }) {

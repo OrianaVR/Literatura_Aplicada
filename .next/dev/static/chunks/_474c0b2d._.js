@@ -579,7 +579,7 @@ function ActividadesPage() {
                 id: "1",
                 name: "Primer Coloquio Internacional",
                 organization: "Red Internacional de Literatura Aplicada",
-                description: "Encuentro para discutir la aplicación de la literatura en contextos contemporáneos.",
+                description: "Conoce los distintos escenarios académicos que hemos promovido o en los que hemos participado para posicionar y profundizar en las implicaciones y alcances de la literatura aplicada.",
                 date: "2024",
                 country: "Argentina",
                 link: "https://example.com",
@@ -588,7 +588,6 @@ function ActividadesPage() {
             }
         ]
     });
-    // Eliminado: const [selectedCategory, setSelectedCategory] = useState<string>("")
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "ActividadesPage.useEffect": ()=>{
             if (isLoaded && ("TURBOPACK compile-time value", "object") !== "undefined") {
@@ -637,7 +636,7 @@ function ActividadesPage() {
                     className: "max-w-6xl mx-auto",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "mb-16",
+                            className: "mb-16 py-15",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
                                 className: "text-5xl md:text-6xl font-bold mb-6",
                                 style: {
@@ -789,24 +788,60 @@ function ActividadesPage() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
-                className: "py-12 px-6 border-t mt-20",
+                className: "py-12 px-6 border-t",
                 style: {
                     borderColor: `${theme.primaryColor}20`,
-                    backgroundColor: `${theme.primaryColor}05`
+                    backgroundColor: theme.primaryColor
                 },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "max-w-6xl mx-auto text-center text-sm opacity-60",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        style: {
-                            color: theme.textColor
-                        },
-                        children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
-                    }, void 0, false, {
-                        fileName: "[project]/app/actividades/page.tsx",
-                        lineNumber: 144,
-                        columnNumber: 11
-                    }, this)
-                }, void 0, false, {
+                    className: "max-w-6xl mx-auto text-center text-sm",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                            className: "text-lg font-bold mb-4",
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "CONTACTANOS"
+                        }, void 0, false, {
+                            fileName: "[project]/app/actividades/page.tsx",
+                            lineNumber: 144,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "mb-4",
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:"
+                        }, void 0, false, {
+                            fileName: "[project]/app/actividades/page.tsx",
+                            lineNumber: 147,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                            href: "mailto:jppinop@eafit.edu.co",
+                            style: {
+                                color: theme.vibrantColor
+                            },
+                            className: "mb-8 inline-block",
+                            children: "jppinop@eafit.edu.co"
+                        }, void 0, false, {
+                            fileName: "[project]/app/actividades/page.tsx",
+                            lineNumber: 150,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
+                        }, void 0, false, {
+                            fileName: "[project]/app/actividades/page.tsx",
+                            lineNumber: 153,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/app/actividades/page.tsx",
                     lineNumber: 143,
                     columnNumber: 9
@@ -823,7 +858,7 @@ function ActividadesPage() {
         columnNumber: 5
     }, this);
 }
-_s(ActividadesPage, "G+Lt8RhBDPDyy5JoR0/z6qsmSK4=", false, function() {
+_s(ActividadesPage, "m5fiWlaqCl8W5qwZM6RYPlJ6STA=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTheme"]
     ];

@@ -9,7 +9,7 @@ interface PageContent {
     title: string
     description: string
     sections?: Array<{ heading: string; content: string }>
-    members?: Array<{ name: string; role: string; image: string }>
+    members?: Array<{ name: string; collage: string; descripcion: string; image: string }>
     media?: Array<{ type: "image" | "video"; url: string; caption: string }>
   }
 }
@@ -25,14 +25,14 @@ export default function AboutPage() {
       setPageData(parsed.about)
     } else {
       setPageData({
-        title: "Integrantes de la Red Internacional de Literatura Aplicada",
+        title: "Integrantes de nuestra Red ",
         description: "",
         sections: [],
         members: [
-          { name: "Dr. Juan Pablo Pino Posada, ", role: "Universidad EAFIT", image: "" },
-          { name: "Dr. Daniel Clavijo Tavera, ", role: "Universidad EAFIT", image: "" },
-          { name: "Matilda Lara Viana,", role: "Universidad EAFIT", image: "" },
-          { name: "Luisa Fernanda Montoya,", role: "Universidad EAFIT", image: "" },
+          { name: "Dr. Juan Pablo Pino Posada, ", collage: "Universidad EAFIT", descripcion: "Docente investigador de la Universidad Eafit. Doctor en Literatura de la Universidad de Hamburgo (Alemania), magíster en Literatura y profesional en Filosofía de la Universidad de Antioquia (Medellín, Colombia). ", image: "./Foto_Juan_Pablo.png" },
+          { name: "Dr. Daniel Clavijo Tavera, ", collage: "Universidad EAFIT", descripcion: "Comunicador social y periodista. Doctor en Humanidades de la Universidad EAFIT, magíster en Hermenéutica Literaria de la Misma Universidad y magíster en Literatura de la Pontificia Universidad Javeriana. ", image: "./Foto_Daniel_Clavijo.jpg" },
+          { name: "Matilda Lara Viana,", collage: "Universidad EAFIT", descripcion: "Profesional en Literatura de la Universidad EAFIT. Estudiante de la Maestría en Estudios Humanísticos de la misma Universidad. Investigadora en divulgación científica. ", image: "./Foto_Matilda.png" },
+          { name: "Luisa Fernanda Montoya,", collage: "Universidad EAFIT", descripcion: "", image: "" },
 
         ],
         media: [],
@@ -69,7 +69,7 @@ export default function AboutPage() {
           {/* Members Section */}
           {pageData.members && pageData.members.length > 0 && (
             <div className="mb-20">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 {pageData.members.map((member, i) => (
                   <div
                     key={i}
@@ -79,7 +79,7 @@ export default function AboutPage() {
                     <img
                       src={member.image || "/placeholder.svg"}
                       alt={member.name}
-                      className="w-32 h-32 rounded-full mx-auto mb-4 object-cover"
+                      className="w-50 h-50 rounded-full mx-auto mb-4 object-cover"
                     />
                     <h3
                       className="text-xl font-bold mb-2"
@@ -88,7 +88,10 @@ export default function AboutPage() {
                       {member.name}
                     </h3>
                     <p className="text-sm opacity-70" style={{ fontFamily: theme.bodyFont, color: theme.textColor }}>
-                      {member.role}
+                      {member.collage}
+                    </p>
+                    <p className="mt-4 text-left" style={{ fontFamily: theme.bodyFont, color: theme.textColor }}>
+                      {member.descripcion}
                     </p>
                   </div>
                 ))}
@@ -170,11 +173,20 @@ export default function AboutPage() {
         className="py-12 px-6 border-t"
         style={{
           borderColor: `${theme.primaryColor}20`,
-          backgroundColor: `${theme.primaryColor}05`,
+          backgroundColor: theme.primaryColor,
         }}
       >
-        <div className="max-w-6xl mx-auto text-center text-sm opacity-60">
-          <p style={{ color: theme.textColor }}>
+        <div className="max-w-6xl mx-auto text-center text-sm">
+          <h3 className="text-lg font-bold mb-4" style={{ color: "#fff" }}>
+            CONTACTANOS
+          </h3>
+          <p className="mb-4"
+          style={{ color: "#fff" }}>¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:</p>
+          
+          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor}} className="mb-8 inline-block">
+            jppinop@eafit.edu.co</a>
+          
+          <p style={{ color: "#fff" }}>
             © 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados.
           </p>
         </div>

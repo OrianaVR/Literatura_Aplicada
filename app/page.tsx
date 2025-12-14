@@ -191,11 +191,20 @@ export default function Home() {
         className="py-12 px-6 border-t"
         style={{
           borderColor: `${theme.primaryColor}20`,
-          backgroundColor: `${theme.primaryColor}05`,
+          backgroundColor: theme.primaryColor,
         }}
       >
-        <div className="max-w-6xl mx-auto text-center text-sm opacity-60">
-          <p style={{ color: theme.textColor }}>
+        <div className="max-w-6xl mx-auto text-center text-sm">
+          <h3 className="text-lg font-bold mb-4" style={{ color: "#fff" }}>
+            CONTACTANOS
+          </h3>
+          <p className="mb-4"
+          style={{ color: "#fff" }}>¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:</p>
+          
+          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor}} className="mb-8 inline-block">
+            jppinop@eafit.edu.co</a>
+          
+          <p style={{ color: "#fff" }}>
             © 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados.
           </p>
         </div>

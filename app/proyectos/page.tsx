@@ -27,7 +27,7 @@ export default function ProyectosPage() {
   const { theme, isLoaded } = useTheme()
   const [pageContent, setPageContent] = useState<PageContent>({
     title: "Proyectos de Literatura Aplicada",
-    description: "Conoce nuestros proyectos pedagógicos, terapéuticos y sociopolíticos.",
+    description: "Conoce una serie de proyectos que emplean la literatura en escenarios pedagógicos, terapéuticos o sociopolíticos, que dan cuenta de las posibilidades de las prácticas literarias para beneficio de individuos y comunidades.",
     categories: ["Proyectos Pedagógicos", "Proyectos Terapéuticos", "Proyectos Sociopolíticos"],
     items: [
       {
@@ -174,19 +174,65 @@ export default function ProyectosPage() {
               </p>
             </div>
           )}
+
+          {/* CTA TEXTO ANTES DEL FOOTER */}
+<section
+  className="py-16 px-6 text-center border-t animate-fadeInUp"
+  style={{
+    borderColor: `${theme.vibrantColor}50`,
+    backgroundColor: `${theme.vibrantColor}05`, 
+  }}
+>
+  <div className="max-w-3xl mx-auto">
+    <h3
+      className="font-bold mb-4
+                 text-lg sm:text-xl md:text-3xl"
+      style={{
+        fontFamily: theme.headingFont,
+        color: theme.primaryColor,
+      }}
+    >
+      ¿Quieres que tu proyecto aparezca en nuestra página?
+    </h3>
+
+    <a
+      href="mailto:mailto:jppinop@eafit.edu.co?subject=Publicación de proyecto en Red Internacional de Literatura Aplicada"
+      className="inline-block mt-4 px-8 py-3 text-base font-medium rounded-sm
+                 transition-all duration-300
+                 hover:opacity-90 hover:scale-105
+                 shadow-sm hover:shadow-md"
+      style={{
+        backgroundColor: theme.primaryColor,
+        color: "#fff",
+      }}
+    >
+      Haz clic aquí
+    </a>
+  </div>
+</section>
+
         </div>
       </main>
 
-      {/* Footer */}
+       {/* Footer */}
       <footer
-        className="py-12 px-6 border-t mt-20"
+        className="py-12 px-6 border-t"
         style={{
           borderColor: `${theme.primaryColor}20`,
-          backgroundColor: `${theme.primaryColor}05`,
+          backgroundColor: theme.primaryColor,
         }}
       >
-        <div className="max-w-6xl mx-auto text-center text-sm opacity-60">
-          <p style={{ color: theme.textColor }}>
+        <div className="max-w-6xl mx-auto text-center text-sm">
+          <h3 className="text-lg font-bold mb-4" style={{ color: "#fff" }}>
+            CONTACTANOS
+          </h3>
+          <p className="mb-4"
+          style={{ color: "#fff" }}>¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:</p>
+          
+          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor}} className="mb-8 inline-block">
+            jppinop@eafit.edu.co</a>
+          
+          <p style={{ color: "#fff" }}>
             © 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados.
           </p>
         </div>

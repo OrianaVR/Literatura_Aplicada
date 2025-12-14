@@ -573,7 +573,7 @@ function ProduccionPage() {
     const { theme, isLoaded } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTheme"])();
     const [pageContent, setPageContent] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
         title: "Producción Académica",
-        description: "Publicaciones, investigaciones y documentos académicos de nuestra red.",
+        description: "Conoce una serie de textos académicos que reflexionan alrededor de la noción de literatura aplicada o que de qué manera las prácticas literarias inciden en distintos escenarios de la vida práctica.",
         categories: [
             "Artículos",
             "Capítulos",
@@ -583,14 +583,87 @@ function ProduccionPage() {
         items: [
             {
                 id: "1",
-                name: "La Literatura en la Terapia",
-                author: "Dr. Juan García",
-                summary: "Estudio sobre los efectos terapéuticos de la literatura en la salud mental.",
-                date: "2024",
-                country: "España",
-                link: "https://example.com",
+                name: "Sedative Power of Poetry: Study of Julia Darling's 'The Poetry Cure'",
+                author: "Salloom, A. T.",
+                summary: "Expresar los sentimientos de forma creativa ayuda a la mayoría de los pacientes a afrontar las vicisitudes de la vida y puede ser un salvavidas para los pacientes. Este estudio tiene como objetivo analizar los aspectos curativos de la poesía en 'The Poetry Cure' de Julia Darling.",
+                date: "2021",
+                country: "Iraq",
+                link: "https://doi.org/10.5281/zenodo.4556183",
                 category: "Artículos",
-                image: "https://images.unsplash.com/photo-1507842217343-583f20270319?w=400&h=300&fit=crop"
+                doi: "10.5281/zenodo.4556183",
+                journal: "Utopía y Praxis Latinoamericana",
+                keywords: "life-save poems, sedative power, Julia Darling, poder sedativo, poemas que salvan vidas, terapia de poesía",
+                image: "/poetry-therapy-books.jpg"
+            },
+            {
+                id: "2",
+                name: "Implementing Developmental Bibliotherapy to Manage Anger in Students With Learning Disabilities",
+                author: "Kaymaz, Çiğdem; Bayhan, Pinar",
+                summary: "Los estudiantes con dificultades específicas de aprendizaje (SLD) a veces experimentan ira, que puede afectar negativamente su desempeño académico y relaciones sociales si no se maneja adecuadamente. La biblioterapia es un método efectivo para el manejo de la ira.",
+                date: "2025",
+                country: "Turquía",
+                link: "https://doi.org/10.1177/10534512241305328",
+                category: "Divulgaciones",
+                doi: "10.1177/10534512241305328",
+                journal: "Intervention in School & Clinic",
+                keywords: "anger management, child development, developmental bibliotherapy, specific learning disability",
+                image: "/children-reading-learning.jpg"
+            },
+            {
+                id: "3",
+                name: "Bibliotherapy and Social and Emotional Learning in the Elementary Music Setting",
+                author: "Watts, Sarah H.; Piña, Kay",
+                summary: "La biblioterapia es una técnica que invita a los niños a verse a sí mismos en los personajes de la literatura infantil cuidadosamente seleccionada con la intención de hacer conexiones, desarrollar empatía, desarrollar habilidades sociales, procesar situaciones difíciles y más.",
+                date: "2023",
+                country: "USA",
+                link: "https://doi.org/10.1177/27527646231154541",
+                category: "Artículos",
+                doi: "10.1177/27527646231154541",
+                journal: "Journal of General Music Education",
+                keywords: "bibliotherapy, children's literature, elementary music, SEL",
+                image: "/children-music-education.jpg"
+            },
+            {
+                id: "4",
+                name: "Use of Bibliotherapy in the Treatment of Grief and Loss: A Guide to Current Counseling Practices",
+                author: "Briggs, Cynthia A.; Pehrsson, Dale-Elizabeth",
+                summary: "El duelo es un proceso complejo y dinámico que influye en individuos de todas las edades. Este artículo proporciona una descripción general de los constructos históricos y contemporáneos del asesoramiento de duelo. La biblioterapia, una herramienta de asesoramiento creativa, se presenta como una intervención apropiada al asesorar a clientes en duelo.",
+                date: "2008",
+                country: "USA",
+                link: "https://doi.org/10.1002/j.2161-0029.2008.tb00041.x",
+                category: "Capítulos",
+                doi: "10.1002/j.2161-0029.2008.tb00041.x",
+                journal: "Adultspan Journal",
+                keywords: "bibliotherapy, grief counseling, loss treatment, therapeutic reading",
+                image: "/grief-counseling-books.jpg"
+            },
+            {
+                id: "5",
+                name: "Developing critical thinking among children and bibliotherapy in the library: an approach based on the traditional stories",
+                author: "Bišćan, Frida; Krpan, Keti",
+                summary: "El artículo tiene como objetivo señalar las posibilidades de desarrollar el pensamiento crítico en los niños mediante la realización de talleres de biblioterapia en la biblioteca, basados en la plantilla de un cuento infantil tradicional. Se presenta como parte del proyecto Erasmus+ Traditional children's stories for a common future - TRACE.",
+                date: "2023",
+                country: "Eslovenia",
+                link: "https://doi.org/10.55741/knj.67.1-2.7",
+                category: "Artículos",
+                doi: "10.55741/knj.67.1-2.7",
+                journal: "Library / Knjižnica",
+                keywords: "bibliotherapy in the library, critical thinking, methods, traditional stories, biblioterapija v knjižnici, kritično mišljenje",
+                image: "/library-children-stories.jpg"
+            },
+            {
+                id: "6",
+                name: "Effect of forgiveness-based bibliotherapy on forgiveness, self-esteem and psychological symptoms in nursing students",
+                author: "Avci, Dilek; Kuzu, Sila",
+                summary: "Aunque el perdón es una virtud crucial tanto para el autocuidado de las enfermeras como para la atención holística del paciente, la educación sobre el perdón está poco representada en la mayoría de los planes de estudio de enfermería. Este estudio evalúa el efecto de la biblioterapia en el perdón, la autoestima, la depresión, la ansiedad y el estrés en estudiantes de enfermería.",
+                date: "2025",
+                country: "USA",
+                link: "https://doi.org/10.1016/j.teln.2025.06.006",
+                category: "Divulgaciones",
+                doi: "10.1016/j.teln.2025.06.006",
+                journal: "Teaching and Learning in Nursing",
+                keywords: "Bibliotherapy, Forgiveness, Nursing students, Psychological symptoms, Self-esteem",
+                image: "/nursing-students-education.jpg"
             }
         ]
     });
@@ -620,13 +693,21 @@ function ProduccionPage() {
             }
         }, void 0, false, {
             fileName: "[project]/app/produccion/page.tsx",
-            lineNumber: 63,
+            lineNumber: 148,
             columnNumber: 12
         }, this);
     }
     const documents = pageContent.items || [];
     const categories = pageContent.categories || [];
-    const filteredDocuments = selectedCategory ? documents.filter((d)=>d.category === selectedCategory) : documents;
+    const sortedDocuments = [
+        ...documents
+    ].sort((a, b)=>{
+        const yearA = Number.parseInt(a.date);
+        const yearB = Number.parseInt(b.date);
+        return yearB - yearA // Descending order (newest first)
+        ;
+    });
+    const filteredDocuments = selectedCategory ? sortedDocuments.filter((d)=>d.category === selectedCategory) : sortedDocuments;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         style: {
             backgroundColor: theme.backgroundColor,
@@ -636,7 +717,7 @@ function ProduccionPage() {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$navbar$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Navbar"], {}, void 0, false, {
                 fileName: "[project]/app/produccion/page.tsx",
-                lineNumber: 72,
+                lineNumber: 162,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -656,7 +737,7 @@ function ProduccionPage() {
                                     children: pageContent.title
                                 }, void 0, false, {
                                     fileName: "[project]/app/produccion/page.tsx",
-                                    lineNumber: 78,
+                                    lineNumber: 168,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -667,13 +748,13 @@ function ProduccionPage() {
                                     children: pageContent.description
                                 }, void 0, false, {
                                     fileName: "[project]/app/produccion/page.tsx",
-                                    lineNumber: 84,
+                                    lineNumber: 174,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 77,
+                            lineNumber: 167,
                             columnNumber: 11
                         }, this),
                         categories.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -689,7 +770,7 @@ function ProduccionPage() {
                                     children: "Todos"
                                 }, void 0, false, {
                                     fileName: "[project]/app/produccion/page.tsx",
-                                    lineNumber: 92,
+                                    lineNumber: 182,
                                     columnNumber: 15
                                 }, this),
                                 categories.map((cat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -702,13 +783,13 @@ function ProduccionPage() {
                                         children: cat
                                     }, cat, false, {
                                         fileName: "[project]/app/produccion/page.tsx",
-                                        lineNumber: 103,
+                                        lineNumber: 193,
                                         columnNumber: 17
                                     }, this))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 91,
+                            lineNumber: 181,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -725,7 +806,7 @@ function ProduccionPage() {
                                             className: "w-full h-48 object-cover"
                                         }, void 0, false, {
                                             fileName: "[project]/app/produccion/page.tsx",
-                                            lineNumber: 127,
+                                            lineNumber: 217,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -740,7 +821,7 @@ function ProduccionPage() {
                                                     children: doc.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 130,
+                                                    lineNumber: 220,
                                                     columnNumber: 19
                                                 }, this),
                                                 doc.author && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -751,7 +832,7 @@ function ProduccionPage() {
                                                     children: doc.author
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 137,
+                                                    lineNumber: 227,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -761,7 +842,7 @@ function ProduccionPage() {
                                                     children: doc.summary
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 141,
+                                                    lineNumber: 231,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -771,27 +852,27 @@ function ProduccionPage() {
                                                             children: doc.date
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/produccion/page.tsx",
-                                                            lineNumber: 143,
+                                                            lineNumber: 233,
                                                             columnNumber: 34
                                                         }, this),
                                                         doc.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: "•"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/produccion/page.tsx",
-                                                            lineNumber: 144,
+                                                            lineNumber: 234,
                                                             columnNumber: 37
                                                         }, this),
                                                         doc.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: doc.country
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/produccion/page.tsx",
-                                                            lineNumber: 145,
+                                                            lineNumber: 235,
                                                             columnNumber: 37
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 142,
+                                                    lineNumber: 232,
                                                     columnNumber: 19
                                                 }, this),
                                                 doc.link && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -806,24 +887,24 @@ function ProduccionPage() {
                                                     children: "Leer artículo"
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 148,
+                                                    lineNumber: 238,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/produccion/page.tsx",
-                                            lineNumber: 129,
+                                            lineNumber: 219,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, doc.id, true, {
                                     fileName: "[project]/app/produccion/page.tsx",
-                                    lineNumber: 121,
+                                    lineNumber: 211,
                                     columnNumber: 15
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 119,
+                            lineNumber: 209,
                             columnNumber: 11
                         }, this),
                         filteredDocuments.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -836,61 +917,142 @@ function ProduccionPage() {
                                 children: "No hay documentos en esta categoría"
                             }, void 0, false, {
                                 fileName: "[project]/app/produccion/page.tsx",
-                                lineNumber: 168,
+                                lineNumber: 258,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 167,
+                            lineNumber: 257,
                             columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                            className: "py-16 px-6 text-center border-t animate-fadeInUp",
+                            style: {
+                                borderColor: `${theme.vibrantColor}50`,
+                                backgroundColor: `${theme.vibrantColor}05`
+                            },
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "max-w-3xl mx-auto",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                        className: "font-bold mb-4 text-lg sm:text-xl md:text-3xl",
+                                        style: {
+                                            fontFamily: theme.headingFont,
+                                            color: theme.primaryColor
+                                        },
+                                        children: "¿Quieres que tu texto aparezca en nuestra página?"
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/produccion/page.tsx",
+                                        lineNumber: 273,
+                                        columnNumber: 5
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                        href: "mailto:jppinop@eafit.edu.co?subject=Publicación de texto en Red Internacional de Literatura Aplicada",
+                                        className: "inline-block mt-4 px-8 py-3 text-base font-medium rounded-sm transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-sm hover:shadow-md",
+                                        style: {
+                                            backgroundColor: theme.primaryColor,
+                                            color: "#fff"
+                                        },
+                                        children: "Haz clic aquí"
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/produccion/page.tsx",
+                                        lineNumber: 284,
+                                        columnNumber: 5
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/app/produccion/page.tsx",
+                                lineNumber: 272,
+                                columnNumber: 3
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/app/produccion/page.tsx",
+                            lineNumber: 265,
+                            columnNumber: 1
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/produccion/page.tsx",
-                    lineNumber: 75,
+                    lineNumber: 165,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/produccion/page.tsx",
-                lineNumber: 74,
+                lineNumber: 164,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
-                className: "py-12 px-6 border-t mt-20",
+                className: "py-12 px-6 border-t",
                 style: {
                     borderColor: `${theme.primaryColor}20`,
-                    backgroundColor: `${theme.primaryColor}05`
+                    backgroundColor: theme.primaryColor
                 },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "max-w-6xl mx-auto text-center text-sm opacity-60",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        style: {
-                            color: theme.textColor
-                        },
-                        children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
-                    }, void 0, false, {
-                        fileName: "[project]/app/produccion/page.tsx",
-                        lineNumber: 185,
-                        columnNumber: 11
-                    }, this)
-                }, void 0, false, {
+                    className: "max-w-6xl mx-auto text-center text-sm",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                            className: "text-lg font-bold mb-4",
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "CONTACTANOS"
+                        }, void 0, false, {
+                            fileName: "[project]/app/produccion/page.tsx",
+                            lineNumber: 312,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "mb-4",
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:"
+                        }, void 0, false, {
+                            fileName: "[project]/app/produccion/page.tsx",
+                            lineNumber: 315,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                            href: "mailto:jppinop@eafit.edu.co",
+                            style: {
+                                color: theme.vibrantColor
+                            },
+                            className: "mb-8 inline-block",
+                            children: "jppinop@eafit.edu.co"
+                        }, void 0, false, {
+                            fileName: "[project]/app/produccion/page.tsx",
+                            lineNumber: 318,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
+                        }, void 0, false, {
+                            fileName: "[project]/app/produccion/page.tsx",
+                            lineNumber: 321,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/app/produccion/page.tsx",
-                    lineNumber: 184,
+                    lineNumber: 311,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/produccion/page.tsx",
-                lineNumber: 177,
+                lineNumber: 304,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/produccion/page.tsx",
-        lineNumber: 71,
+        lineNumber: 161,
         columnNumber: 5
     }, this);
 }
-_s(ProduccionPage, "/DzxtWcmeOwlfmYPpRSrfgql8+I=", false, function() {
+_s(ProduccionPage, "kyORXVC84/oVMm9RE+PCcHtBYQ4=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTheme"]
     ];

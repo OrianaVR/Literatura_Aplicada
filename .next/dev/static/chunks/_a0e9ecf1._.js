@@ -573,7 +573,7 @@ function ProyectosPage() {
     const { theme, isLoaded } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTheme"])();
     const [pageContent, setPageContent] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
         title: "Proyectos de Literatura Aplicada",
-        description: "Conoce nuestros proyectos pedagógicos, terapéuticos y sociopolíticos.",
+        description: "Conoce una serie de proyectos que emplean la literatura en escenarios pedagógicos, terapéuticos o sociopolíticos, que dan cuenta de las posibilidades de las prácticas literarias para beneficio de individuos y comunidades.",
         categories: [
             "Proyectos Pedagógicos",
             "Proyectos Terapéuticos",
@@ -842,6 +842,51 @@ function ProyectosPage() {
                             fileName: "[project]/app/proyectos/page.tsx",
                             lineNumber: 171,
                             columnNumber: 13
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                            className: "py-16 px-6 text-center border-t animate-fadeInUp",
+                            style: {
+                                borderColor: `${theme.vibrantColor}50`,
+                                backgroundColor: `${theme.vibrantColor}05`
+                            },
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "max-w-3xl mx-auto",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                        className: "font-bold mb-4 text-lg sm:text-xl md:text-3xl",
+                                        style: {
+                                            fontFamily: theme.headingFont,
+                                            color: theme.primaryColor
+                                        },
+                                        children: "¿Quieres que tu proyecto aparezca en nuestra página?"
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/proyectos/page.tsx",
+                                        lineNumber: 187,
+                                        columnNumber: 5
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                        href: "mailto:mailto:jppinop@eafit.edu.co?subject=Publicación de proyecto en Red Internacional de Literatura Aplicada",
+                                        className: "inline-block mt-4 px-8 py-3 text-base font-medium rounded-sm transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-sm hover:shadow-md",
+                                        style: {
+                                            backgroundColor: theme.primaryColor,
+                                            color: "#fff"
+                                        },
+                                        children: "Haz clic aquí"
+                                    }, void 0, false, {
+                                        fileName: "[project]/app/proyectos/page.tsx",
+                                        lineNumber: 198,
+                                        columnNumber: 5
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/app/proyectos/page.tsx",
+                                lineNumber: 186,
+                                columnNumber: 3
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/app/proyectos/page.tsx",
+                            lineNumber: 179,
+                            columnNumber: 1
                         }, this)
                     ]
                 }, void 0, true, {
@@ -855,31 +900,67 @@ function ProyectosPage() {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
-                className: "py-12 px-6 border-t mt-20",
+                className: "py-12 px-6 border-t",
                 style: {
                     borderColor: `${theme.primaryColor}20`,
-                    backgroundColor: `${theme.primaryColor}05`
+                    backgroundColor: theme.primaryColor
                 },
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "max-w-6xl mx-auto text-center text-sm opacity-60",
-                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                        style: {
-                            color: theme.textColor
-                        },
-                        children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
-                    }, void 0, false, {
-                        fileName: "[project]/app/proyectos/page.tsx",
-                        lineNumber: 189,
-                        columnNumber: 11
-                    }, this)
-                }, void 0, false, {
+                    className: "max-w-6xl mx-auto text-center text-sm",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                            className: "text-lg font-bold mb-4",
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "CONTACTANOS"
+                        }, void 0, false, {
+                            fileName: "[project]/app/proyectos/page.tsx",
+                            lineNumber: 226,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            className: "mb-4",
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:"
+                        }, void 0, false, {
+                            fileName: "[project]/app/proyectos/page.tsx",
+                            lineNumber: 229,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                            href: "mailto:jppinop@eafit.edu.co",
+                            style: {
+                                color: theme.vibrantColor
+                            },
+                            className: "mb-8 inline-block",
+                            children: "jppinop@eafit.edu.co"
+                        }, void 0, false, {
+                            fileName: "[project]/app/proyectos/page.tsx",
+                            lineNumber: 232,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                            style: {
+                                color: "#fff"
+                            },
+                            children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
+                        }, void 0, false, {
+                            fileName: "[project]/app/proyectos/page.tsx",
+                            lineNumber: 235,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/app/proyectos/page.tsx",
-                    lineNumber: 188,
+                    lineNumber: 225,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/proyectos/page.tsx",
-                lineNumber: 181,
+                lineNumber: 218,
                 columnNumber: 7
             }, this)
         ]
@@ -889,7 +970,7 @@ function ProyectosPage() {
         columnNumber: 5
     }, this);
 }
-_s(ProyectosPage, "TU9qJWrPO6NguUFZL0nKnFUUBsw=", false, function() {
+_s(ProyectosPage, "Qs6pOzywhziACnrsR95ImdgOr7c=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTheme"]
     ];
