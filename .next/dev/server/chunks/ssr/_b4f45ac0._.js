@@ -548,7 +548,7 @@ function ProduccionPage() {
             "Artículos",
             "Capítulos",
             "Libros",
-            "Divulgaciones"
+            "Divulgación"
         ],
         items: [
             {

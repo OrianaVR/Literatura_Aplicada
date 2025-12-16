@@ -578,7 +578,7 @@ function ProduccionPage() {
             "Artículos",
             "Capítulos",
             "Libros",
-            "Divulgaciones"
+            "Divulgación"
         ],
         items: [
             {
@@ -1052,7 +1052,7 @@ function ProduccionPage() {
         columnNumber: 5
     }, this);
 }
-_s(ProduccionPage, "kyORXVC84/oVMm9RE+PCcHtBYQ4=", false, function() {
+_s(ProduccionPage, "NU4NPUH3jMLofWTuJdfnEuU2oRQ=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTheme"]
     ];

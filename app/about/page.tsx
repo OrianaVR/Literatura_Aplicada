@@ -32,7 +32,7 @@ export default function AboutPage() {
           { name: "Dr. Juan Pablo Pino Posada, ", collage: "Universidad EAFIT", descripcion: "Docente investigador de la Universidad Eafit. Doctor en Literatura de la Universidad de Hamburgo (Alemania), magíster en Literatura y profesional en Filosofía de la Universidad de Antioquia (Medellín, Colombia). ", image: "./Foto_Juan_Pablo.png" },
           { name: "Dr. Daniel Clavijo Tavera, ", collage: "Universidad EAFIT", descripcion: "Comunicador social y periodista. Doctor en Humanidades de la Universidad EAFIT, magíster en Hermenéutica Literaria de la Misma Universidad y magíster en Literatura de la Pontificia Universidad Javeriana. ", image: "./Foto_Daniel_Clavijo.jpg" },
           { name: "Matilda Lara Viana,", collage: "Universidad EAFIT", descripcion: "Profesional en Literatura de la Universidad EAFIT. Estudiante de la Maestría en Estudios Humanísticos de la misma Universidad. Investigadora en divulgación científica. ", image: "./Foto_Matilda.png" },
-          { name: "Luisa Fernanda Montoya,", collage: "Universidad EAFIT", descripcion: "", image: "" },
+          { name: "Luisa Fernanda Montoya,", collage: "Universidad EAFIT", descripcion: "Profesional en Literatura y antigua miembro del Semillero en Narrativas y Hermenéutica Literaria, así como del proyecto Literatura, Vida Buena y Convivencia.  ", image: "./Foto_LuisaMontoya.jpeg" },
 
         ],
         media: [],

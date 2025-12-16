@@ -32,7 +32,7 @@ export default function ProduccionPage() {
   const [pageContent, setPageContent] = useState<PageContent>({
     title: "Producción Académica",
     description: "Conoce una serie de textos académicos que reflexionan alrededor de la noción de literatura aplicada o que de qué manera las prácticas literarias inciden en distintos escenarios de la vida práctica.",
-    categories: ["Artículos", "Capítulos", "Libros", "Divulgaciones"],
+    categories: ["Artículos", "Capítulos", "Libros", "Divulgación"],
     items: [
       {
                id: "1",
