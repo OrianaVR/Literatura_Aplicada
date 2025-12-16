@@ -1,75 +1,30 @@
-[00:00:03.700] Server  LOG      ✓ Ready in 2.6s
-[00:00:15.543] Server  LOG      ○ Compiling / ...
-[00:00:22.160] Server  WARN     ⚠ Cross origin request detected from 192.168.1.9 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+[00:00:08.612] Server  LOG      ✓ Ready in 5.7s
+[00:00:20.774] Server  LOG      ○ Compiling / ...
+[00:00:46.117] Server  WARN     ⚠ Cross origin request detected from 192.168.1.9 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
 Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
-[00:00:22.396] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:22.804] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:22.804] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:22.804] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.9:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765845317200}
-[00:00:48.179] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/actividades color: rgb(120, 120, 120) color: inherit {"dp":"/actividades","o":"http://192.168.1.9:3000/actividades","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765845342631}
-[00:01:12.472] Server  LOG      ✓ Compiled in 444ms
-[01:48:15.782] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:48:16.475] Browser ERROR   React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
-
-   Previous render            Next render
-   ------------------------------------------------------
-%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
- ActividadesPage 1. useContext                 useContext
-2. useState                   useState
-3. useEffect                  useEffect
-4. undefined                  useState
-
-[01:48:16.475] Browser ERROR   uncaughtError: Error: Rendered more hooks than during the previous render.
-[01:53:41.591] Server  LOG      ✓ Compiled in 6.4s
-[01:53:41.620] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
-[01:53:46.095] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:53:46.522] Browser ERROR   React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
-
-   Previous render            Next render
-   ------------------------------------------------------
-%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
- ActividadesPage 1. useContext                 useContext
-2. useState                   useState
-3. useEffect                  useEffect
-4. undefined                  useState
-
-[01:53:46.522] Browser ERROR   uncaughtError: Error: Rendered more hooks than during the previous render.
-[01:54:23.171] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
-[01:54:23.191] Server  LOG      ✓ Compiled in 258ms
-[01:54:25.319] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:54:26.508] Browser ERROR   React has detected a change in the order of Hooks called by %s. This will lead to bugs and errors if not fixed. For more information, read the Rules of Hooks: https://react.dev/link/rules-of-hooks
-
-   Previous render            Next render
-   ------------------------------------------------------
-%s   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
- ActividadesPage 1. useContext                 useContext
-2. useState                   useState
-3. useEffect                  useEffect
-4. undefined                  useState
-
-[01:54:26.508] Browser ERROR   uncaughtError: Error: Rendered more hooks than during the previous render.
-[01:58:07.014] Server  LOG      ✓ Compiled in 1459ms
-[01:58:10.164] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
-[01:58:12.991] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[01:58:13.578] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[01:58:13.578] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/actividades","route":"/actividades"}
-[01:58:13.578] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/actividades color: rgb(120, 120, 120) color: inherit {"dp":"/actividades","o":"http://192.168.1.9:3000/actividades","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765852388020}
-[02:07:12.332] Server  LOG      ✓ Compiled in 6.2s
-[02:08:51.977] Server  LOG      ✓ Compiled in 2.6s
-[02:26:49.778] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:26:50.480] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:26:50.480] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/actividades","route":"/actividades"}
-[02:26:50.480] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/actividades color: rgb(120, 120, 120) color: inherit {"dp":"/actividades","o":"http://192.168.1.9:3000/actividades","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765854104915}
-[02:26:53.186] Server  LOG      ○ Compiling /_not-found/page ...
-[02:28:28.117] Server  LOG      ✓ Compiled in 3.5s
-[02:34:28.560] Server  LOG      ✓ Compiled in 1276ms
-[02:36:00.341] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[02:36:00.967] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[02:36:00.967] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/actividades","route":"/actividades"}
-[02:36:00.967] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/actividades color: rgb(120, 120, 120) color: inherit {"dp":"/actividades","o":"http://192.168.1.9:3000/actividades","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765854655391}
-[02:41:31.194] Server  LOG      ✓ Compiled in 1667ms
-[02:44:14.284] Server  LOG      ✓ Compiled in 2.5s
-[02:44:51.635] Server  LOG      ✓ Compiled in 475ms
-[02:49:54.215] Server  LOG      ✓ Compiled in 2.3s
-[02:52:36.533] Server  LOG      ○ Compiling /produccion ...
-[02:52:39.946] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/produccion color: rgb(120, 120, 120) color: inherit {"dp":"/produccion","o":"http://192.168.1.9:3000/produccion","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765855654284}
+[00:00:46.223] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:47.192] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:47.192] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:47.192] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.9:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765885696653}
+[00:00:53.881] Server  LOG      ○ Compiling /produccion ...
+[00:00:58.147] Browser ERROR   uncaughtError: ReferenceError: expandedCards is not defined
+[00:04:15.116] Server  LOG      ✓ Compiled in 3.8s
+[00:04:16.383] Server  WARN     ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:04:19.995] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:20.462] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:04:20.462] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/produccion","route":"/produccion"}
+[00:04:20.462] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/produccion color: rgb(120, 120, 120) color: inherit {"dp":"/produccion","o":"http://192.168.1.9:3000/produccion","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765885910033}
+[00:16:26.806] Server  LOG      ✓ Compiled in 1109ms
+[00:17:20.921] Server  LOG      ✓ Compiled in 406ms
+[00:18:00.375] Server  LOG      ✓ Compiled in 1114ms
+[00:25:14.451] Server  LOG      ✓ Compiled in 1373ms
+[00:26:24.708] Server  LOG      ✓ Compiled in 543ms
+[00:29:51.975] Server  LOG      ✓ Compiled in 1086ms
+[00:30:49.366] Server  LOG      ○ Compiling /about ...
+[00:30:50.619] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/about color: rgb(120, 120, 120) color: inherit {"dp":"/about","o":"http://192.168.1.9:3000/about","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765887500174}
+[00:31:36.033] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.9:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765887545601}
+[00:43:44.997] Server  LOG      ✓ Compiled in 810ms
+[00:44:46.627] Server  LOG      ✓ Compiled in 1975ms
+[00:48:07.759] Server  LOG      ○ Compiling /proyectos ...
+[00:48:09.827] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/proyectos color: rgb(120, 120, 120) color: inherit {"dp":"/proyectos","o":"http://192.168.1.9:3000/proyectos","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765888539400}
+[00:48:14.741] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.9:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.9:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1765888544319}

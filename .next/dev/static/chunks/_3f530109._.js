@@ -793,9 +793,11 @@ function ProduccionPage() {
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "grid grid-cols-1 md:grid-cols-2 gap-8 mb-16",
-                            children: filteredDocuments.map((doc)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "rounded-sm overflow-hidden border transition-all hover:shadow-lg",
+                            className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16",
+                            children: filteredDocuments.map((doc)=>{
+                                const isExpanded = expandedCards.has(doc.id);
+                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "rounded-sm overflow-hidden border transition-all hover:shadow-lg flex flex-col",
                                     style: {
                                         borderColor: `${theme.primaryColor}20`
                                     },
@@ -803,17 +805,17 @@ function ProduccionPage() {
                                         doc.image && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                             src: doc.image || "/placeholder.svg",
                                             alt: doc.name,
-                                            className: "w-full h-48 object-cover"
+                                            className: "w-full h-40 object-cover"
                                         }, void 0, false, {
                                             fileName: "[project]/app/produccion/page.tsx",
-                                            lineNumber: 217,
-                                            columnNumber: 19
+                                            lineNumber: 219,
+                                            columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "p-6 space-y-4",
+                                            className: "p-4 space-y-3 flex-1 flex flex-col",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                    className: "text-xl font-bold",
+                                                    className: "text-base font-bold leading-tight",
                                                     style: {
                                                         fontFamily: theme.headingFont,
                                                         color: theme.primaryColor
@@ -821,87 +823,205 @@ function ProduccionPage() {
                                                     children: doc.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 220,
-                                                    columnNumber: 19
+                                                    lineNumber: 222,
+                                                    columnNumber: 21
                                                 }, this),
                                                 doc.author && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-sm opacity-70",
+                                                    className: "text-xs opacity-70",
                                                     style: {
                                                         color: theme.textColor
                                                     },
                                                     children: doc.author
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 227,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    style: {
-                                                        color: theme.textColor
-                                                    },
-                                                    children: doc.summary
-                                                }, void 0, false, {
-                                                    fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 231,
-                                                    columnNumber: 19
+                                                    lineNumber: 229,
+                                                    columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex flex-wrap gap-2 text-sm opacity-70",
+                                                    className: "flex-1",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-sm",
+                                                            style: {
+                                                                color: theme.textColor
+                                                            },
+                                                            children: isExpanded ? doc.summary : `${doc.summary.slice(0, 100)}...`
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/produccion/page.tsx",
+                                                            lineNumber: 235,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        isExpanded && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "mt-3 space-y-2 text-xs opacity-70",
+                                                            style: {
+                                                                color: theme.textColor
+                                                            },
+                                                            children: [
+                                                                doc.journal && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                                            children: "Revista:"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/produccion/page.tsx",
+                                                                            lineNumber: 243,
+                                                                            columnNumber: 31
+                                                                        }, this),
+                                                                        " ",
+                                                                        doc.journal
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/produccion/page.tsx",
+                                                                    lineNumber: 242,
+                                                                    columnNumber: 29
+                                                                }, this),
+                                                                doc.doi && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                                            children: "DOI:"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/produccion/page.tsx",
+                                                                            lineNumber: 248,
+                                                                            columnNumber: 31
+                                                                        }, this),
+                                                                        " ",
+                                                                        doc.doi
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/produccion/page.tsx",
+                                                                    lineNumber: 247,
+                                                                    columnNumber: 29
+                                                                }, this),
+                                                                doc.keywords && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    children: [
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                                            children: "Palabras clave:"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/app/produccion/page.tsx",
+                                                                            lineNumber: 253,
+                                                                            columnNumber: 31
+                                                                        }, this),
+                                                                        " ",
+                                                                        doc.keywords
+                                                                    ]
+                                                                }, void 0, true, {
+                                                                    fileName: "[project]/app/produccion/page.tsx",
+                                                                    lineNumber: 252,
+                                                                    columnNumber: 29
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/app/produccion/page.tsx",
+                                                            lineNumber: 240,
+                                                            columnNumber: 25
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/app/produccion/page.tsx",
+                                                    lineNumber: 234,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex flex-wrap gap-2 text-xs opacity-70",
                                                     children: [
                                                         doc.date && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: doc.date
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/produccion/page.tsx",
-                                                            lineNumber: 233,
-                                                            columnNumber: 34
+                                                            lineNumber: 261,
+                                                            columnNumber: 36
                                                         }, this),
                                                         doc.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: "•"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/produccion/page.tsx",
-                                                            lineNumber: 234,
-                                                            columnNumber: 37
+                                                            lineNumber: 262,
+                                                            columnNumber: 39
                                                         }, this),
                                                         doc.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: doc.country
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/produccion/page.tsx",
-                                                            lineNumber: 235,
-                                                            columnNumber: 37
+                                                            lineNumber: 263,
+                                                            columnNumber: 39
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 232,
-                                                    columnNumber: 19
+                                                    lineNumber: 260,
+                                                    columnNumber: 21
                                                 }, this),
-                                                doc.link && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                                    href: doc.link,
-                                                    target: "_blank",
-                                                    rel: "noopener noreferrer",
-                                                    className: "inline-block px-4 py-2 rounded-sm font-medium transition-all hover:opacity-80",
-                                                    style: {
-                                                        backgroundColor: theme.vibrantColor,
-                                                        color: "#fff"
-                                                    },
-                                                    children: "Leer artículo"
-                                                }, void 0, false, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex gap-2 mt-auto pt-2",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                            onClick: ()=>toggleCard(doc.id),
+                                                            className: "flex items-center gap-1 px-3 py-1.5 rounded-sm text-sm font-medium transition-all",
+                                                            style: {
+                                                                backgroundColor: `${theme.primaryColor}15`,
+                                                                color: theme.primaryColor
+                                                            },
+                                                            children: isExpanded ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                                                children: [
+                                                                    "Ver menos ",
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronUp, {
+                                                                        size: 16
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/app/produccion/page.tsx",
+                                                                        lineNumber: 277,
+                                                                        columnNumber: 39
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                                                children: [
+                                                                    "Leer más ",
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ChevronDown, {
+                                                                        size: 16
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/app/produccion/page.tsx",
+                                                                        lineNumber: 281,
+                                                                        columnNumber: 38
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true)
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/produccion/page.tsx",
+                                                            lineNumber: 267,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        doc.link && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                                            href: doc.link,
+                                                            target: "_blank",
+                                                            rel: "noopener noreferrer",
+                                                            className: "inline-block px-3 py-1.5 rounded-sm text-sm font-medium transition-all hover:opacity-80",
+                                                            style: {
+                                                                backgroundColor: theme.vibrantColor,
+                                                                color: "#fff"
+                                                            },
+                                                            children: "Ver artículo"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/app/produccion/page.tsx",
+                                                            lineNumber: 287,
+                                                            columnNumber: 25
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
                                                     fileName: "[project]/app/produccion/page.tsx",
-                                                    lineNumber: 238,
+                                                    lineNumber: 266,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/produccion/page.tsx",
-                                            lineNumber: 219,
-                                            columnNumber: 17
+                                            lineNumber: 221,
+                                            columnNumber: 19
                                         }, this)
                                     ]
                                 }, doc.id, true, {
                                     fileName: "[project]/app/produccion/page.tsx",
-                                    lineNumber: 211,
-                                    columnNumber: 15
-                                }, this))
+                                    lineNumber: 213,
+                                    columnNumber: 17
+                                }, this);
+                            })
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
                             lineNumber: 209,
@@ -917,12 +1037,12 @@ function ProduccionPage() {
                                 children: "No hay documentos en esta categoría"
                             }, void 0, false, {
                                 fileName: "[project]/app/produccion/page.tsx",
-                                lineNumber: 258,
+                                lineNumber: 308,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 257,
+                            lineNumber: 307,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -943,7 +1063,7 @@ function ProduccionPage() {
                                         children: "¿Quieres que tu texto aparezca en nuestra página?"
                                     }, void 0, false, {
                                         fileName: "[project]/app/produccion/page.tsx",
-                                        lineNumber: 273,
+                                        lineNumber: 323,
                                         columnNumber: 5
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -956,18 +1076,18 @@ function ProduccionPage() {
                                         children: "Haz clic aquí"
                                     }, void 0, false, {
                                         fileName: "[project]/app/produccion/page.tsx",
-                                        lineNumber: 284,
+                                        lineNumber: 334,
                                         columnNumber: 5
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/produccion/page.tsx",
-                                lineNumber: 272,
+                                lineNumber: 322,
                                 columnNumber: 3
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 265,
+                            lineNumber: 315,
                             columnNumber: 1
                         }, this)
                     ]
@@ -998,7 +1118,7 @@ function ProduccionPage() {
                             children: "CONTACTANOS"
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 312,
+                            lineNumber: 362,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1009,7 +1129,7 @@ function ProduccionPage() {
                             children: "¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:"
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 315,
+                            lineNumber: 365,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1021,7 +1141,7 @@ function ProduccionPage() {
                             children: "jppinop@eafit.edu.co"
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 318,
+                            lineNumber: 368,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1031,18 +1151,18 @@ function ProduccionPage() {
                             children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
                         }, void 0, false, {
                             fileName: "[project]/app/produccion/page.tsx",
-                            lineNumber: 321,
+                            lineNumber: 371,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/produccion/page.tsx",
-                    lineNumber: 311,
+                    lineNumber: 361,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/produccion/page.tsx",
-                lineNumber: 304,
+                lineNumber: 354,
                 columnNumber: 7
             }, this)
         ]

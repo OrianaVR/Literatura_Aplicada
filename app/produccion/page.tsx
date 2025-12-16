@@ -3,6 +3,7 @@
 import { useTheme } from "@/components/theme-provider"
 import { useEffect, useState } from "react"
 import { Navbar } from "@/components/navbar"
+import { ChevronDown, ChevronUp } from "lucide-react"
 
 interface Document {
   id: string
@@ -48,7 +49,7 @@ export default function ProduccionPage() {
         journal: "Utopía y Praxis Latinoamericana",
         keywords:
           "life-save poems, sedative power, Julia Darling, poder sedativo, poemas que salvan vidas, terapia de poesía",
-        image: "/poetry-therapy-books.jpg",
+        image: "/img_evidencia_sedative.jpg",
       },
       {
         id: "2",
@@ -63,7 +64,7 @@ export default function ProduccionPage() {
         doi: "10.1177/10534512241305328",
         journal: "Intervention in School & Clinic",
         keywords: "anger management, child development, developmental bibliotherapy, specific learning disability",
-        image: "/children-reading-learning.jpg",
+        image: "/placeholder.svg",
       },
       {
         id: "3",
@@ -78,7 +79,7 @@ export default function ProduccionPage() {
         doi: "10.1177/27527646231154541",
         journal: "Journal of General Music Education",
         keywords: "bibliotherapy, children's literature, elementary music, SEL",
-        image: "/children-music-education.jpg",
+        image: "/placeholder.svg",
       },
       {
         id: "4",
@@ -93,7 +94,7 @@ export default function ProduccionPage() {
         doi: "10.1002/j.2161-0029.2008.tb00041.x",
         journal: "Adultspan Journal",
         keywords: "bibliotherapy, grief counseling, loss treatment, therapeutic reading",
-        image: "/grief-counseling-books.jpg",
+        image: "/img_evidencia_counseling.jpg",
       },
       {
         id: "5",
@@ -109,7 +110,7 @@ export default function ProduccionPage() {
         journal: "Library / Knjižnica",
         keywords:
           "bibliotherapy in the library, critical thinking, methods, traditional stories, biblioterapija v knjižnici, kritično mišljenje",
-        image: "/library-children-stories.jpg",
+        image: "/img_evidencia_developing.jpg",
       },
       {
         id: "6",
@@ -124,11 +125,25 @@ export default function ProduccionPage() {
         doi: "10.1016/j.teln.2025.06.006",
         journal: "Teaching and Learning in Nursing",
         keywords: "Bibliotherapy, Forgiveness, Nursing students, Psychological symptoms, Self-esteem",
-        image: "/nursing-students-education.jpg",
+        image: "/placeholder.svg",
       },
     ],
   })
   const [selectedCategory, setSelectedCategory] = useState<string>("")
+  const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set())
+
+  const toggleCard = (id: string) => {
+    setExpandedCards((prev) => {
+      const newSet = new Set(prev)
+      if (newSet.has(id)) {
+        newSet.delete(id)
+      } else {
+        newSet.add(id)
+      }
+      return newSet
+    })
+  }
+
 
   useEffect(() => {
     if (isLoaded && typeof window !== "undefined") {
@@ -206,53 +221,103 @@ export default function ProduccionPage() {
           )}
 
           {/* Documents Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {filteredDocuments.map((doc) => (
-              <div
-                key={doc.id}
-                className="rounded-sm overflow-hidden border transition-all hover:shadow-lg"
-                style={{ borderColor: `${theme.primaryColor}20` }}
-              >
-                {doc.image && (
-                  <img src={doc.image || "/placeholder.svg"} alt={doc.name} className="w-full h-48 object-cover" />
-                )}
-                <div className="p-6 space-y-4">
-                  <h3
-                    className="text-xl font-bold"
-                    style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
-                  >
-                    {doc.name}
-                  </h3>
-                  {doc.author && (
-                    <p className="text-sm opacity-70" style={{ color: theme.textColor }}>
-                      {doc.author}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {filteredDocuments.map((doc) => {
+              const isExpanded = expandedCards.has(doc.id)
+              return (
+                <div
+                  key={doc.id}
+                  className="rounded-sm overflow-hidden border transition-all hover:shadow-lg flex flex-col"
+                  style={{ borderColor: `${theme.primaryColor}20` }}
+                >
+                  {doc.image && (
+                    <img src={doc.image || "/placeholder.svg"} alt={doc.name} className="w-full h-40 object-cover" />
                   )}
-                  <p style={{ color: theme.textColor }}>{doc.summary}</p>
-                  <div className="flex flex-wrap gap-2 text-sm opacity-70">
-                    {doc.date && <span>{doc.date}</span>}
-                    {doc.country && <span>•</span>}
-                    {doc.country && <span>{doc.country}</span>}
-                  </div>
-                  {doc.link && (
-                    <a
-                      href={doc.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block px-4 py-2 rounded-sm font-medium transition-all hover:opacity-80"
-                      style={{
-                        backgroundColor: theme.vibrantColor,
-                        color: "#fff",
-                      }}
+                  <div className="p-4 space-y-3 flex-1 flex flex-col">
+                    <h3
+                      className="text-sm font-bold leading-tight"
+                      style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
                     >
-                      Leer artículo
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+                      {doc.name}
+                    </h3>
+                    {doc.author && (
+                      <p className="text-xs opacity-70" style={{ color: theme.textColor }}>
+                        {doc.author}
+                      </p>
+                    )}
 
+                    <div className="flex-1">
+                      <p className="text-xs" style={{ color: theme.textColor }}>
+                        {isExpanded ? doc.summary : `${doc.summary.slice(0, 100)}...`}
+                      </p>
+
+                      {isExpanded && (
+                        <div className="mt-3 space-y-2 text-xs opacity-70" style={{ color: theme.textColor }}>
+                          {doc.journal && (
+                            <p>
+                              <strong>Revista:</strong> {doc.journal}
+                            </p>
+                          )}
+                          {doc.doi && (
+                            <p>
+                              <strong>DOI:</strong> {doc.doi}
+                            </p>
+                          )}
+                          {doc.keywords && (
+                            <p>
+                              <strong>Palabras clave:</strong> {doc.keywords}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 text-xs opacity-70">
+                      {doc.date && <span>{doc.date}</span>}
+                      {doc.country && <span>•</span>}
+                      {doc.country && <span>{doc.country}</span>}
+                    </div>
+
+                    <div className="flex gap-2 mt-auto pt-2">
+                      <button
+                        onClick={() => toggleCard(doc.id)}
+                        className="flex items-center gap-1 px-3 py-1.5 rounded-sm text-sm font-medium transition-all"
+                        style={{
+                          backgroundColor: `${theme.primaryColor}15`,
+                          color: theme.primaryColor,
+                        }}
+                      >
+                        {isExpanded ? (
+                          <>
+                            Ver menos <ChevronUp size={16} />
+                          </>
+                        ) : (
+                          <>
+                            Leer más <ChevronDown size={16} />
+                          </>
+                        )}
+                      </button>
+
+                      {doc.link && (
+                        <a
+                          href={doc.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block px-3 py-1.5 rounded-sm text-sm font-medium transition-all hover:opacity-80"
+                          style={{
+                            backgroundColor: theme.vibrantColor,
+                            color: "#fff",
+                          }}
+                        >
+                          Ver artículo
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
           {filteredDocuments.length === 0 && (
             <div className="text-center py-12">
               <p className="text-lg opacity-60" style={{ color: theme.textColor }}>

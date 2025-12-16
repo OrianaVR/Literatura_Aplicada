@@ -574,8 +574,8 @@ function AboutPage() {
                     {
                         name: "Luisa Fernanda Montoya,",
                         collage: "Universidad EAFIT",
-                        descripcion: "",
-                        image: ""
+                        descripcion: "Profesional en Literatura y antigua miembro del Semillero en Narrativas y Hermenéutica Literaria, así como del proyecto Literatura, Vida Buena y Convivencia.  ",
+                        image: "./Foto_LuisaMontoya.jpeg"
                     }
                 ],
                 media: []

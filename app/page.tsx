@@ -100,30 +100,31 @@ export default function Home() {
                   title: "Proyectos de literatura aplicada",
                   description:
                     "Explora una serie de proyectos alrededor del mundo que buscan, a través de las prácticas literarias, transformar las subjetividades y las colectividades.",
-                  
+                  href: "/proyectos",
                 },
                 {
                   title: "Producción académica",
                   description:
                     "Explora una selección de publicaciones académicas en torno a la teoría y la conceptualización de la literatura aplicada y la evaluación de las prácticas literarias empleadas para distintos propósitos de la actividad humana.",
-                  
+                  href: "/produccion",
                 },
                 {
                   title: "Actividades de la Red",
                   description:
                     "Trabajamos colaborativamente a partir del intercambio de conocimiento y de experiencias para ampliar la comprensión y fortalecer las posibilidades de incidencia de la literatura.",
-                  
+                  href: "/actividades",
                 },
               ].map((item, i) => (
-                <div
+                <Link
                   key={i}
-                  className="p-8 rounded-sm border transition-all hover:shadow-lg hover:border-opacity-100"
+                  href={item.href}
+                  className="p-8 rounded-sm border transition-all hover:shadow-lg hover:border-opacity-100 block group"
                   style={{
                     borderColor: `${theme.vibrantColor}40`,
                   }}
                 >
                   <h3
-                    className="text-2xl font-bold mb-3"
+                    className="text-2xl font-bold mb-3 group-hover:opacity-70"
                     style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
                   >
                     {item.title}
@@ -131,7 +132,7 @@ export default function Home() {
                   <p style={{ fontFamily: theme.bodyFont, color: theme.textColor, lineHeight: "1.6" }}>
                     {item.description}
                   </p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
