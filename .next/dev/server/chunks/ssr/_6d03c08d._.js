@@ -559,7 +559,7 @@ function ProyectosPage() {
                 country: "Reino Unido",
                 link: "https://www.thereader.org.uk/",
                 category: "Proyectos Terapéuticos",
-                image: "https://images.unsplash.com/photo-150784272343-583f20270319?w=400&h=300&fit=crop"
+                image: "/foto_proyecto1.png"
             }
         ]
     });

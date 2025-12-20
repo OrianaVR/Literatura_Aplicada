@@ -589,7 +589,7 @@ function ProyectosPage() {
                 country: "Reino Unido",
                 link: "https://www.thereader.org.uk/",
                 category: "Proyectos Terapéuticos",
-                image: "https://images.unsplash.com/photo-150784272343-583f20270319?w=400&h=300&fit=crop"
+                image: "/foto_proyecto1.png"
             }
         ]
     });
@@ -970,7 +970,7 @@ function ProyectosPage() {
         columnNumber: 5
     }, this);
 }
-_s(ProyectosPage, "Qs6pOzywhziACnrsR95ImdgOr7c=", false, function() {
+_s(ProyectosPage, "GU/IHf3PF4FxWLLrGP3rO8ARnyk=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useTheme"]
     ];

@@ -2,16 +2,16 @@
 
 import { Navbar } from "@/components/navbar"
 import { useTheme } from "@/components/theme-provider"
-import { ArrowDown } from "lucide-react"
-
+import Image from "next/image"
 import Link from "next/link"
+import { ArrowDown } from "lucide-react"
 
 export default function Home() {
   const { theme, isLoaded } = useTheme()
 
   const scrollToNext = () => {
-    const nextSection = document.querySelector('section:nth-of-type(2)')
-    nextSection?.scrollIntoView({ behavior: 'smooth' })
+    const nextSection = document.querySelector("section:nth-of-type(2)")
+    nextSection?.scrollIntoView({ behavior: "smooth" })
   }
 
   if (!isLoaded) {
@@ -24,72 +24,69 @@ export default function Home() {
 
       <main className="min-h-screen">
         {/* Hero Section */}
-              <section className="relative w-full py-24 md:py-32 lg:py-40">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8">
-          {/* Decorative line accent */}
-          <div className="absolute left-0 top-0 h-px w-32 bg-gradient-to-r from-accent to-transparent opacity-60"></div>
-
-          {/* Main Content */}
-          <div className="flex flex-col items-center justify-center space-y-12 text-center max-w-4xl mx-auto">
-            {/* Logo and title exact as in the image */}
-            <div className="space-y-8">
-              {/* Title Section - Exactly as in the reference image */}
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif tracking-tight text-foreground">
-                <span className="block font-normal">Red internacional</span>
-                <span className="block italic font-normal">
-                  de <span className="font-bold not-italic">literatura</span>
-                </span>
-                <span className="block font-bold">aplicada</span>
-              </h1>
-            </div>
-
-            {/* Subtitle / Description */}
-            <div className="max-w-2xl">
-              <p className="text-lg md:text-xl leading-relaxed text-foreground/80">
-                Un escenario académico de conversación, investigación y acción alrededor de las posibilidades de
-                incidencia de la literatura.
-              </p>
-            </div>
-
-            
-          <div className=" lg:mt-24 flex justify-center">
-            <button
-              onClick={scrollToNext}
-              className="group flex flex-col items-center gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <span className="font-mono tracking-wider uppercase text-xs">Descubrir más</span>
-              <ArrowDown className="h-4 w-4 animate-bounce" />
-            </button>
+        <section className="relative w-full h-screen">
+          <div className="relative w-full h-full">
+            <Image
+              src="/banner-literatura.png"
+              alt="Red internacional de literatura aplicada"
+              fill
+              className="object-cover"
+              priority
+            />
           </div>
-          </div>
-
-
-        </div>
         </section>
-         {/* NUEVO BLOQUE: OBJETIVO / PROPÓSITO */}
-            <div
-              className="p-8 rounded-lg shadow-md mb-12 mx-auto text-left max-w-3xl"
+
+         {/* Subtitle and Button Section */}
+        <section className="py-16 px-6">
+          <div className="max-w-4xl mx-auto text-center">
+            <p
+              className="text-xl md:text-xl leading-relaxed text-balance mb-12"
               style={{
-                backgroundColor: `${theme.primaryColor}10`,
-                borderLeft: `6px solid ${theme.vibrantColor}`,
                 fontFamily: theme.bodyFont,
+                color: theme.textColor,
+                opacity: 0.85,
               }}
             >
-              <h2
-                className="text-3xl font-bold mb-4"
-                style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
-              >
-                Nuestro propósito
-              </h2>
+              Un escenario académico de conversación, investigación y acción alrededor de las posibilidades de
+              incidencia de la literatura.
+            </p>
 
-              <p className="mb-4 opacity-80" style={{ color: theme.textColor, lineHeight: "1.7" }}>
-                Queremos fortalecer la incidencia de la literatura en el mundo práctico, a partir de la consolidación de un escenario académico de trabajo colaborativo, reflexión teórica y crítica e intercambio de experiencias en torno a la literatura aplicada.
-              </p>
+            <button
+              onClick={scrollToNext}
+              className="group flex flex-col items-center gap-3 text-sm mx-auto transition-all hover:gap-4"
+              style={{ color: theme.primaryColor }}
+            >
+              <span className="font-medium tracking-wider uppercase text-xs">Descubrir más</span>
+              <ArrowDown className="h-5 w-5 animate-bounce" />
+            </button>
+          </div>
+        </section>
+        {/* NUEVO BLOQUE: OBJETIVO / PROPÓSITO */}
+        <div
+          className="p-8 rounded-lg shadow-md mb-12 mx-auto text-left max-w-3xl"
+          style={{
+            backgroundColor: `${theme.primaryColor}10`,
+            borderLeft: `6px solid ${theme.vibrantColor}`,
+            fontFamily: theme.bodyFont,
+          }}
+        >
+          <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}>
+            Nuestro propósito
+          </h2>
 
-              <p className="opacity-80" style={{ color: theme.textColor, lineHeight: "1.7" }}>
-                Entendemos la literatura aplicada como un conjunto de prácticas en las que se acude al acervo de obras y recursos literarios con el propósito, conscientemente instrumental, de ocasionar transformaciones en los sujetos, de manera intencionada y relativizando, más que excluyendo, el desinterés constitutivo de la experiencia estética.
-              </p>
-            </div>
+          <p className="mb-4 opacity-80" style={{ color: theme.textColor, lineHeight: "1.7" }}>
+            Queremos fortalecer la incidencia de la literatura en el mundo práctico, a partir de la consolidación de un
+            escenario académico de trabajo colaborativo, reflexión teórica y crítica e intercambio de experiencias en
+            torno a la literatura aplicada.
+          </p>
+
+          <p className="opacity-80" style={{ color: theme.textColor, lineHeight: "1.7" }}>
+            Entendemos la literatura aplicada como un conjunto de prácticas en las que se acude al acervo de obras y
+            recursos literarios con el propósito, conscientemente instrumental, de ocasionar transformaciones en los
+            sujetos, de manera intencionada y relativizando, más que excluyendo, el desinterés constitutivo de la
+            experiencia estética.
+          </p>
+        </div>
 
         {/* Featured Sections */}
         <section className="py-24 px-6 bg-opacity-5" style={{ backgroundColor: `${theme.primaryColor}08` }}>
@@ -180,7 +177,7 @@ export default function Home() {
                   color: "#fff",
                 }}
               >
-               Actividades
+                Actividades
               </Link>
             </div>
           </div>
@@ -199,12 +196,12 @@ export default function Home() {
           <h3 className="text-lg font-bold mb-4" style={{ color: "#fff" }}>
             CONTACTANOS
           </h3>
-          <p className="mb-4"
-          style={{ color: "#fff" }}>¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:</p>
-          
-          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor}} className="mb-8 inline-block">
-            jppinop@eafit.edu.co</a>
-          
+          <p className="mb-4" style={{ color: "#fff" }}>
+            ¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:
+          </p>
+          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor }} className="mb-8 inline-block">
+            jppinop@eafit.edu.co
+          </a>
           <p style={{ color: "#fff" }}>
             © 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados.
           </p>
