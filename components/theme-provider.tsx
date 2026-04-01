@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { createContext, useContext, useEffect, useState } from "react"
+import { getSharedData, setSharedData, STORAGE_KEYS } from "@/lib/storage"
 
 export interface ThemeConfig {
   primaryColor: string
@@ -28,6 +29,7 @@ const defaultTheme: ThemeConfig = {
 interface ThemeContextType {
   theme: ThemeConfig
   updateTheme: (newTheme: Partial<ThemeConfig>) => void
+  saveTheme: () => Promise<boolean>
   isLoaded: boolean
 }
 
@@ -37,46 +39,42 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeConfig>(defaultTheme)
   const [isLoaded, setIsLoaded] = useState(false)
 
+  // Cargar tema desde el servidor (compartido) al montar
   useEffect(() => {
-    const saved = localStorage.getItem("theme")
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved)
-        setTheme({ ...defaultTheme, ...parsed })
-      } catch {
-        setTheme(defaultTheme)
-      }
-    } else {
-      setTheme(defaultTheme)
-    }
-    setIsLoaded(true)
+    getSharedData<ThemeConfig>(STORAGE_KEYS.THEME, defaultTheme).then((saved) => {
+      const merged = { ...defaultTheme, ...saved }
+      setTheme(merged)
+      applyThemeToCss(merged)
+      setIsLoaded(true)
+    })
   }, [])
 
+  const applyThemeToCss = (t: ThemeConfig) => {
+    document.documentElement.style.setProperty("--primary-color", t.primaryColor)
+    document.documentElement.style.setProperty("--secondary-color", t.secondaryColor)
+    document.documentElement.style.setProperty("--accent-color", t.accentColor)
+    document.documentElement.style.setProperty("--vibrant-color", t.vibrantColor)
+    document.documentElement.style.setProperty("--background-color", t.backgroundColor)
+    document.documentElement.style.setProperty("--text-color", t.textColor)
+  }
+
+  // Actualizar el estado local (en tiempo real, sin guardar aún)
   const updateTheme = (newTheme: Partial<ThemeConfig>) => {
     const updated = { ...theme, ...newTheme }
     setTheme(updated)
-    localStorage.setItem("theme", JSON.stringify(updated))
-
-    document.documentElement.style.setProperty("--primary-color", updated.primaryColor)
-    document.documentElement.style.setProperty("--secondary-color", updated.secondaryColor)
-    document.documentElement.style.setProperty("--accent-color", updated.accentColor)
-    document.documentElement.style.setProperty("--vibrant-color", updated.vibrantColor)
-    document.documentElement.style.setProperty("--background-color", updated.backgroundColor)
-    document.documentElement.style.setProperty("--text-color", updated.textColor)
+    applyThemeToCss(updated)
   }
 
-  useEffect(() => {
-    if (isLoaded) {
-      document.documentElement.style.setProperty("--primary-color", theme.primaryColor)
-      document.documentElement.style.setProperty("--secondary-color", theme.secondaryColor)
-      document.documentElement.style.setProperty("--accent-color", theme.accentColor)
-      document.documentElement.style.setProperty("--vibrant-color", theme.vibrantColor)
-      document.documentElement.style.setProperty("--background-color", theme.backgroundColor)
-      document.documentElement.style.setProperty("--text-color", theme.textColor)
-    }
-  }, [isLoaded, theme])
+  // Guardar en el servidor (para que todos lo vean)
+  const saveTheme = async (): Promise<boolean> => {
+    return setSharedData(STORAGE_KEYS.THEME, theme)
+  }
 
-  return <ThemeContext.Provider value={{ theme, updateTheme, isLoaded }}>{children}</ThemeContext.Provider>
+  return (
+    <ThemeContext.Provider value={{ theme, updateTheme, saveTheme, isLoaded }}>
+      {children}
+    </ThemeContext.Provider>
+  )
 }
 
 export function useTheme() {

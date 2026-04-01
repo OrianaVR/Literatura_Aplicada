@@ -1,10 +1,22 @@
-[00:00:06.951] Server  LOG      ✓ Ready in 4.5s
-[00:00:38.279] Server  LOG      ○ Compiling / ...
-[00:00:55.498] Server  WARN     ⚠ Cross origin request detected from 192.168.1.15 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
-Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
-[00:00:55.850] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:55.850] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
-[00:00:55.850] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
-[00:00:55.850] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.15:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://192.168.1.15:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1766189117945}
-[00:01:12.376] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.15:3000/about color: rgb(120, 120, 120) color: inherit {"dp":"/about","o":"http://192.168.1.15:3000/about","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1766189134515}
-[00:01:16.116] Browser LOG     %c[Vercel Web Analytics]%c [pageview] http://192.168.1.15:3000/proyectos color: rgb(120, 120, 120) color: inherit {"dp":"/proyectos","o":"http://192.168.1.15:3000/proyectos","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1766189138281}
+[00:00:21.553] Server  LOG      ✓ Ready in 19.1s
+[00:00:26.917] Server  LOG      ○ Compiling / ...
+[00:00:51.912] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:52.714] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:00:52.714] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/","route":"/"}
+[00:00:52.714] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001395269} /_vercel/insights/view
+[00:01:27.944] Server  LOG      ○ Compiling /about ...
+[00:01:31.905] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/about color: rgb(120, 120, 120) color: inherit {"dp":"/about","o":"http://localhost:3000/about","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001434408} /_vercel/insights/view
+[00:02:08.640] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/proyectos color: rgb(120, 120, 120) color: inherit {"dp":"/proyectos","o":"http://localhost:3000/proyectos","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001471122} /_vercel/insights/view
+[00:02:21.437] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001484001} /_vercel/insights/view
+[00:02:55.948] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/admin color: rgb(120, 120, 120) color: inherit {"dp":"/admin","o":"http://localhost:3000/admin","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001518042} /_vercel/insights/view
+[00:05:02.085] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:02.086] Browser LOG     %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit
+[00:05:02.086] Browser LOG     %c[Vercel Web Analytics]%c Running queued event color: rgb(120, 120, 120) color: inherit pageview {"path":"/admin","route":"/admin"}
+[00:05:02.086] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/admin color: rgb(120, 120, 120) color: inherit {"dp":"/admin","o":"http://localhost:3000/admin","r":"","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001644581} /_vercel/insights/view
+[00:06:46.598] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/ color: rgb(120, 120, 120) color: inherit {"dp":"/","o":"http://localhost:3000/","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001749154} /_vercel/insights/view
+[00:07:01.912] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/admin color: rgb(120, 120, 120) color: inherit {"dp":"/admin","o":"http://localhost:3000/admin","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001764420} /_vercel/insights/view
+[00:08:00.109] Server  LOG      ○ Compiling /produccion ...
+[00:08:05.149] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/produccion color: rgb(120, 120, 120) color: inherit {"dp":"/produccion","o":"http://localhost:3000/produccion","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001827349} /_vercel/insights/view
+[00:08:10.681] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/actividades color: rgb(120, 120, 120) color: inherit {"dp":"/actividades","o":"http://localhost:3000/actividades","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001833203} /_vercel/insights/view
+[00:09:24.098] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/admin color: rgb(120, 120, 120) color: inherit {"dp":"/admin","o":"http://localhost:3000/admin","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001906511} /_vercel/insights/view
+[00:09:49.607] Browser LOG     %c[Vercel Web Analytics]%c [view] http://localhost:3000/actividades color: rgb(120, 120, 120) color: inherit {"dp":"/actividades","o":"http://localhost:3000/actividades","sdkn":"@vercel/analytics/next","sdkv":"1.6.1","sv":"0.1.3","ts":1775001932134} /_vercel/insights/view

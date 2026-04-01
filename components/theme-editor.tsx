@@ -4,8 +4,11 @@ import { useTheme, type ThemeConfig } from "@/components/theme-provider"
 import { useState } from "react"
 
 export function ThemeEditor() {
-  const { theme, updateTheme } = useTheme()
+  const { theme, updateTheme, saveTheme } = useTheme()
   const [localTheme, setLocalTheme] = useState(theme)
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [error, setError] = useState(false)
 
   const colorOptions = [
     {
@@ -46,8 +49,34 @@ export function ThemeEditor() {
     updateTheme(updated)
   }
 
+  const handleSave = async () => {
+    setSaving(true)
+    setError(false)
+    const ok = await saveTheme()
+    setSaving(false)
+    if (ok) {
+      setSaved(true)
+      setTimeout(() => setSaved(false), 3000)
+    } else {
+      setError(true)
+      setTimeout(() => setError(false), 4000)
+    }
+  }
+
   return (
     <div className="space-y-12">
+      {/* Aviso de guardado compartido */}
+      <div
+        className="flex items-start gap-3 p-4 rounded-sm border text-sm"
+        style={{ borderColor: `${theme.accentColor}40`, backgroundColor: `${theme.accentColor}10` }}
+      >
+        <span style={{ color: theme.accentColor }}>🌐</span>
+        <p style={{ color: theme.textColor, opacity: 0.8 }}>
+          Los cambios que guardes aquí serán visibles para <strong>todos los visitantes</strong> del sitio,
+          en cualquier computador.
+        </p>
+      </div>
+
       {/* Colores */}
       <div>
         <h2 className="text-3xl font-bold mb-2" style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}>
@@ -99,72 +128,75 @@ export function ThemeEditor() {
           Tipografía
         </h2>
         <p className="text-sm opacity-60 mb-8" style={{ color: theme.textColor }}>
-          Elige las fuentes para títulos y cuerpo
+          Elige las fuentes para tu sitio
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-6">
           <div className="p-6 rounded-sm border" style={{ borderColor: `${theme.primaryColor}20` }}>
-            <label className="block font-semibold mb-4" style={{ color: theme.primaryColor }}>
-              Fuente para Títulos
+            <label className="block font-semibold mb-3" style={{ color: theme.primaryColor }}>
+              Fuente de Títulos
             </label>
-            <select
-              value={localTheme.headingFont}
-              onChange={(e) => handleFontChange("headingFont", e.target.value)}
-              className="w-full px-4 py-2 border rounded-sm focus:outline-none"
-              style={{
-                borderColor: `${theme.accentColor}40`,
-                backgroundColor: theme.backgroundColor,
-                color: theme.textColor,
-              }}
-            >
+            <div className="grid grid-cols-1 gap-2">
               {fontOptions.map((font) => (
-                <option key={font.value} value={font.value}>
+                <button
+                  key={font.value}
+                  onClick={() => handleFontChange("headingFont", font.value)}
+                  className="px-4 py-3 rounded-sm text-left transition-all"
+                  style={{
+                    backgroundColor:
+                      localTheme.headingFont === font.value ? theme.primaryColor : `${theme.primaryColor}08`,
+                    color: localTheme.headingFont === font.value ? theme.backgroundColor : theme.primaryColor,
+                    fontFamily: font.value,
+                  }}
+                >
                   {font.label}
-                </option>
+                </button>
               ))}
-            </select>
+            </div>
           </div>
+
           <div className="p-6 rounded-sm border" style={{ borderColor: `${theme.primaryColor}20` }}>
-            <label className="block font-semibold mb-4" style={{ color: theme.primaryColor }}>
-              Fuente para Cuerpo
+            <label className="block font-semibold mb-3" style={{ color: theme.primaryColor }}>
+              Fuente de Cuerpo
             </label>
-            <select
-              value={localTheme.bodyFont}
-              onChange={(e) => handleFontChange("bodyFont", e.target.value)}
-              className="w-full px-4 py-2 border rounded-sm focus:outline-none"
-              style={{
-                borderColor: `${theme.accentColor}40`,
-                backgroundColor: theme.backgroundColor,
-                color: theme.textColor,
-              }}
-            >
+            <div className="grid grid-cols-1 gap-2">
               {bodyFontOptions.map((font) => (
-                <option key={font.value} value={font.value}>
+                <button
+                  key={font.value}
+                  onClick={() => handleFontChange("bodyFont", font.value)}
+                  className="px-4 py-3 rounded-sm text-left transition-all"
+                  style={{
+                    backgroundColor:
+                      localTheme.bodyFont === font.value ? theme.primaryColor : `${theme.primaryColor}08`,
+                    color: localTheme.bodyFont === font.value ? theme.backgroundColor : theme.primaryColor,
+                    fontFamily: font.value,
+                  }}
+                >
                   {font.label}
-                </option>
+                </button>
               ))}
-            </select>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Preview */}
-      <div
-        className="p-8 rounded-sm border"
-        style={{
-          backgroundColor: `${theme.primaryColor}05`,
-          borderColor: `${theme.primaryColor}20`,
-        }}
-      >
-        <h3
-          className="text-2xl font-bold mb-4"
-          style={{ fontFamily: localTheme.headingFont || theme.headingFont, color: theme.primaryColor }}
+      {/* Botón guardar global */}
+      <div className="flex flex-col items-end gap-2">
+        {error && (
+          <p className="text-sm text-red-500">
+            ⚠ Error al guardar en el servidor. Los cambios solo se guardaron localmente.
+          </p>
+        )}
+        <button
+          onClick={handleSave}
+          disabled={saving}
+          className="px-8 py-3 rounded-sm font-medium transition-all hover:opacity-80 disabled:opacity-50"
+          style={{
+            backgroundColor: saved ? theme.secondaryColor : theme.vibrantColor,
+            color: "#fff",
+          }}
         >
-          Vista previa de título
-        </h3>
-        <p className="text-base leading-relaxed" style={{ fontFamily: localTheme.bodyFont || theme.bodyFont, color: theme.textColor }}>
-          Este es un párrafo de vista previa con la tipografía y colores que has seleccionado. Verás cómo se vería en la
-          página principal.
-        </p>
+          {saving ? "Guardando..." : saved ? "✓ Guardado para todos" : "Guardar cambios para todos"}
+        </button>
       </div>
     </div>
   )
