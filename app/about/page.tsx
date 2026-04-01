@@ -2,45 +2,13 @@
 
 import { Navbar } from "@/components/navbar"
 import { useTheme } from "@/components/theme-provider"
-import { useState, useEffect } from "react"
-
-interface PageContent {
-  [key: string]: {
-    title: string
-    description: string
-    sections?: Array<{ heading: string; content: string }>
-    members?: Array<{ name: string; collage: string; descripcion: string; image: string }>
-    media?: Array<{ type: "image" | "video"; url: string; caption: string }>
-  }
-}
+import { useSharedContent } from "@/lib/useSharedContent"
 
 export default function AboutPage() {
   const { theme, isLoaded } = useTheme()
-  const [pageData, setPageData] = useState<PageContent["about"] | null>(null)
+  const { content: pageData, loading } = useSharedContent("about")
 
-  useEffect(() => {
-    const saved = localStorage.getItem("pageContent")
-    if (saved) {
-      const parsed = JSON.parse(saved)
-      setPageData(parsed.about)
-    } else {
-      setPageData({
-        title: "Integrantes de nuestra Red ",
-        description: "",
-        sections: [],
-        members: [
-          { name: "Dr. Juan Pablo Pino Posada ", collage: "Universidad EAFIT", descripcion: "Docente investigador de la Universidad Eafit. Doctor en Literatura de la Universidad de Hamburgo (Alemania), magíster en Literatura y profesional en Filosofía de la Universidad de Antioquia (Medellín, Colombia). ", image: "./Foto_Juan_Pablo.png" },
-          { name: "Dr. Daniel Clavijo Tavera ", collage: "Universidad EAFIT", descripcion: "Comunicador social y periodista. Doctor en Humanidades de la Universidad EAFIT, magíster en Hermenéutica Literaria de la Misma Universidad y magíster en Literatura de la Pontificia Universidad Javeriana. ", image: "./Foto_Daniel_Clavijo.jpg" },
-          { name: "Matilda Lara Viana", collage: "Universidad EAFIT", descripcion: "Profesional en Literatura de la Universidad EAFIT. Estudiante de la Maestría en Estudios Humanísticos de la misma Universidad. Investigadora en divulgación científica. ", image: "./Foto_Matilda.png" },
-          { name: "Luisa Fernanda Montoya", collage: "Universidad EAFIT", descripcion: "Profesional en Literatura y antigua miembro del Semillero en Narrativas y Hermenéutica Literaria, así como del proyecto Literatura, Vida Buena y Convivencia.  ", image: "./Foto_LuisaMontoya.jpeg" },
-
-        ],
-        media: [],
-      })
-    }
-  }, [])
-
-  if (!isLoaded || !pageData) return <div style={{ backgroundColor: "#faf8f6", minHeight: "100vh" }} />
+  if (!isLoaded || loading) return <div style={{ backgroundColor: "#faf8f6", minHeight: "100vh" }} />
 
   return (
     <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor }}>
@@ -70,7 +38,7 @@ export default function AboutPage() {
           {pageData.members && pageData.members.length > 0 && (
             <div className="mb-20">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                {pageData.members.map((member, i) => (
+                {pageData.members.map((member: any, i) => (
                   <div
                     key={i}
                     className="text-center p-6 rounded-sm border transition-all hover:shadow-lg"
@@ -180,12 +148,12 @@ export default function AboutPage() {
           <h3 className="text-lg font-bold mb-4" style={{ color: "#fff" }}>
             CONTACTANOS
           </h3>
-          <p className="mb-4"
-          style={{ color: "#fff" }}>¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:</p>
-          
-          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor}} className="mb-8 inline-block">
-            jppinop@eafit.edu.co</a>
-          
+          <p className="mb-4" style={{ color: "#fff" }}>
+            ¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:
+          </p>
+          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor }} className="mb-8 inline-block">
+            jppinop@eafit.edu.co
+          </a>
           <p style={{ color: "#fff" }}>
             © 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados.
           </p>

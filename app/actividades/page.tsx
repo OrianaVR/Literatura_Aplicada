@@ -1,93 +1,17 @@
 "use client"
 
 import { useTheme } from "@/components/theme-provider"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Navbar } from "@/components/navbar"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
-
-interface Activity {
-  id: string
-  name: string
-  organization: string
-  description: string
-  date: string
-  location: string
-  participants: string[]
-  images?: string[]
-
-}
-
-interface PageContent {
-  title: string
-  description: string
-  items?: Activity[]
-}
+import { useSharedContent } from "@/lib/useSharedContent"
 
 export default function ActividadesPage() {
   const { theme, isLoaded } = useTheme()
-  const [pageContent, setPageContent] = useState<PageContent>({
-    title: "Actividades de la Red",
-    description: "Conoce los distintos escenarios académicos que hemos promovido o en los que hemos participado para posicionar y profundizar en las implicaciones y alcances de la literatura aplicada. ",
-    items: [
-      {
-        id: "1",
-        name: "II Jornada de Literatura Aplicada",
-        organization: "Universidad EAFIT",
-        description:
-          "Un escenario para el impulso del trabajo en red, la exploración de alianzas y la conversación sostenida alrededor de las posibilidades de incidencia de la literatura.",
-        date: "7 de octubre de 2025",
-        location: "Universidad EAFIT, Medellín",
-        participants: [
-          "José Sánchez Carbó, Universidad Ibero Puebla (Méx.)",
-          "Sneider Saavedra Rey, Universidad",
-          "Jorge Manuel Escobar, Universidad Nacional de Colombia sede Medellín",
-          "Vivian Mazón Zuleta, Universidad de Antioquia",
-          "José Dionisio Calderón, IE San Juan Bosco",
-          "Proyecto Literatura para el Diálogo Social, Universidad EAFIT",
-        ],
-        images: [
-          "./Pieza_LPDS_final-01.jpg",
-          "./IMG_20251007_151206177_HDR.jpg",
-        ],
-      },
-      {
-        id: "2",
-        name: "Jornada de Literatura Aplicada",
-        organization: "Universidad EAFIT",
-        description: "Articulaciones, panorama y alcances",
-        date: "25 de noviembre de 2025",
-        location: "Universidad EAFIT",
-        participants: [
-          "Lina Marcela Trigos, Universidad del Norte",
-          "Wendy Vera, Biblioteca Comunitaria Sueños de Papel",
-          "Andrés Vásquez, Universidad EAFIT",
-          "Júlder Gómez, Universidad",
-          "Daniel Clavijo, Universidad EAFIT",
-        ],
-        images: [
-          "./Esquema_literatura.png",
-        ],
-      },
-    ],
-  })
-  
+  const { content: pageContent, loading } = useSharedContent("actividades")
   const [expandedId, setExpandedId] = useState<string | null>(null)
 
-  useEffect(() => {
-    if (isLoaded && typeof window !== "undefined") {
-      const saved = localStorage.getItem("pageContent")
-      if (saved) {
-        try {
-          const content = JSON.parse(saved)
-          setPageContent(content.actividades || pageContent)
-        } catch (e) {
-          console.log("[v0] Error loading saved content, using defaults")
-        }
-      }
-    }
-  }, [isLoaded])
-
-  if (!isLoaded) {
+  if (!isLoaded || loading) {
     return <div style={{ backgroundColor: theme?.backgroundColor || "#faf8f6", minHeight: "100vh" }} />
   }
 
@@ -97,9 +21,9 @@ export default function ActividadesPage() {
   }
 
   return (
-    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
+    <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor, fontFamily: "Space Grotesk, sans-serif" }}>
       <Navbar />
-       <main className="min-h-screen py-16 px-6">
+      <main className="min-h-screen py-16 px-6">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
           <div className="mb-16">
@@ -115,7 +39,7 @@ export default function ActividadesPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {activities.map((activity) => {
+            {activities.map((activity: any) => {
               const isExpanded = expandedId === activity.id
               return (
                 <div
@@ -134,7 +58,7 @@ export default function ActividadesPage() {
                       ) : (
                         <Carousel className="w-full">
                           <CarouselContent>
-                            {activity.images.map((img, idx) => (
+                            {activity.images.map((img: string, idx: number) => (
                               <CarouselItem key={idx}>
                                 <img
                                   src={img || "/placeholder.svg"}
@@ -194,7 +118,7 @@ export default function ActividadesPage() {
 
                         {isExpanded && (
                           <ul className="text-xs space-y-1 opacity-70 mt-2" style={{ color: theme.textColor }}>
-                            {activity.participants.map((participant, idx) => (
+                            {activity.participants.map((participant: string, idx: number) => (
                               <li key={idx} className="leading-tight">
                                 • {participant}
                               </li>
@@ -210,7 +134,8 @@ export default function ActividadesPage() {
           </div>
         </div>
       </main>
- {/* Footer */}
+
+      {/* Footer */}
       <footer
         className="py-12 px-6 border-t"
         style={{
@@ -222,20 +147,17 @@ export default function ActividadesPage() {
           <h3 className="text-lg font-bold mb-4" style={{ color: "#fff" }}>
             CONTACTANOS
           </h3>
-          <p className="mb-4"
-          style={{ color: "#fff" }}>¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:</p>
-          
-          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor}} className="mb-8 inline-block">
-            jppinop@eafit.edu.co</a>
-          
+          <p className="mb-4" style={{ color: "#fff" }}>
+            ¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:
+          </p>
+          <a href="mailto:jppinop@eafit.edu.co" style={{ color: theme.vibrantColor }} className="mb-8 inline-block">
+            jppinop@eafit.edu.co
+          </a>
           <p style={{ color: "#fff" }}>
             © 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados.
           </p>
         </div>
       </footer>
-    
     </div>
   )
-  
 }
-
