@@ -608,7 +608,7 @@ const defaultPages = {
                 id: "1",
                 name: "The Reader.org",
                 organization: "The Reader Organization",
-                description: "Proyecto dedicado a la promoción de la lectura y literatura compartida.",
+                description: "Conoce una serie de proyectos que emplean la literatura en escenarios pedagógicos, terapéuticos o sociopolíticos, que dan cuenta de las posibilidades de las prácticas literarias para beneficio de individuos y comunidades.",
                 date: "2024",
                 country: "Reino Unido",
                 link: "https://www.thereader.org.uk/",
@@ -724,7 +724,7 @@ const defaultPages = {
     },
     actividades: {
         title: "Actividades de la Red",
-        description: "Conoce los distintos escenarios académicos que hemos promovido o en los que hemos participado para posicionar y profundizar en las implicaciones y alcances de la literatura aplicada. ",
+        description: "Conoce los distintos escenarios académicos que hemos promovido o en los que hemos participado para posicionar y profundizar en las implicaciones y alcances de la literatura aplicada.. ",
         sections: [],
         members: [],
         media: [],
@@ -827,14 +827,12 @@ function useAllSharedContent() {
 
 __turbopack_context__.s([
     "default",
-    ()=>ProduccionPage
+    ()=>ProyectosPage
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react-jsx-dev-runtime.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/theme-provider.tsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/server/route-modules/app-page/vendored/ssr/react.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$navbar$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/navbar.tsx [app-ssr] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.js [app-ssr] (ecmascript) <export default as ChevronDown>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$up$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronUp$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-up.js [app-ssr] (ecmascript) <export default as ChevronUp>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$useSharedContent$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/useSharedContent.ts [app-ssr] (ecmascript)");
 "use client";
 ;
@@ -842,23 +840,10 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$useSharedContent$2e$t
 ;
 ;
 ;
-;
-function ProduccionPage() {
+function ProyectosPage() {
     const { theme, isLoaded } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTheme"])();
-    const { content: pageContent, loading } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$useSharedContent$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useSharedContent"])("produccion");
+    const { content: pageContent, loading } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$useSharedContent$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useSharedContent"])("proyectos");
     const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("");
-    const [expandedCards, setExpandedCards] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(new Set());
-    const toggleCard = (id)=>{
-        setExpandedCards((prev)=>{
-            const newSet = new Set(prev);
-            if (newSet.has(id)) {
-                newSet.delete(id);
-            } else {
-                newSet.add(id);
-            }
-            return newSet;
-        });
-    };
     if (!isLoaded || loading) {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             style: {
@@ -867,20 +852,13 @@ function ProduccionPage() {
             }
         }, void 0, false, {
             fileName: "[project]/app/proyectos/page.tsx",
-            lineNumber: 28,
+            lineNumber: 14,
             columnNumber: 12
         }, this);
     }
-    const documents = pageContent.items || [];
+    const projects = pageContent.items || [];
     const categories = pageContent.categories || [];
-    const sortedDocuments = [
-        ...documents
-    ].sort((a, b)=>{
-        const yearA = Number.parseInt(a.date);
-        const yearB = Number.parseInt(b.date);
-        return yearB - yearA;
-    });
-    const filteredDocuments = selectedCategory ? sortedDocuments.filter((d)=>d.category === selectedCategory) : sortedDocuments;
+    const filteredProjects = selectedCategory ? projects.filter((p)=>p.category === selectedCategory) : projects;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         style: {
             backgroundColor: theme.backgroundColor,
@@ -890,7 +868,7 @@ function ProduccionPage() {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$navbar$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Navbar"], {}, void 0, false, {
                 fileName: "[project]/app/proyectos/page.tsx",
-                lineNumber: 44,
+                lineNumber: 25,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -910,7 +888,7 @@ function ProduccionPage() {
                                     children: pageContent.title
                                 }, void 0, false, {
                                     fileName: "[project]/app/proyectos/page.tsx",
-                                    lineNumber: 50,
+                                    lineNumber: 31,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -921,13 +899,13 @@ function ProduccionPage() {
                                     children: pageContent.description
                                 }, void 0, false, {
                                     fileName: "[project]/app/proyectos/page.tsx",
-                                    lineNumber: 56,
+                                    lineNumber: 37,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 49,
+                            lineNumber: 30,
                             columnNumber: 11
                         }, this),
                         categories.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -943,7 +921,7 @@ function ProduccionPage() {
                                     children: "Todos"
                                 }, void 0, false, {
                                     fileName: "[project]/app/proyectos/page.tsx",
-                                    lineNumber: 64,
+                                    lineNumber: 45,
                                     columnNumber: 15
                                 }, this),
                                 categories.map((cat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -956,266 +934,146 @@ function ProduccionPage() {
                                         children: cat
                                     }, cat, false, {
                                         fileName: "[project]/app/proyectos/page.tsx",
-                                        lineNumber: 75,
+                                        lineNumber: 56,
                                         columnNumber: 17
                                     }, this))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 63,
+                            lineNumber: 44,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16",
-                            children: filteredDocuments.map((doc)=>{
-                                const isExpanded = expandedCards.has(doc.id);
-                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "rounded-sm overflow-hidden border transition-all hover:shadow-lg flex flex-col",
+                            className: "grid grid-cols-1 md:grid-cols-2 gap-8 mb-16",
+                            children: filteredProjects.map((project)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "rounded-sm overflow-hidden border transition-all hover:shadow-lg",
                                     style: {
                                         borderColor: `${theme.primaryColor}20`
                                     },
                                     children: [
-                                        doc.image && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                            src: doc.image || "/placeholder.svg",
-                                            alt: doc.name,
-                                            className: "w-full h-40 object-cover"
+                                        project.image && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                            src: project.image || "/placeholder.svg",
+                                            alt: project.name,
+                                            className: "w-full h-48 object-cover"
                                         }, void 0, false, {
                                             fileName: "[project]/app/proyectos/page.tsx",
-                                            lineNumber: 101,
-                                            columnNumber: 21
+                                            lineNumber: 80,
+                                            columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "p-4 space-y-3 flex-1 flex flex-col",
+                                            className: "p-6 space-y-4",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                    className: "text-sm font-bold leading-tight",
+                                                    className: "text-xl font-bold",
                                                     style: {
                                                         fontFamily: theme.headingFont,
                                                         color: theme.primaryColor
                                                     },
-                                                    children: doc.name
+                                                    children: project.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/proyectos/page.tsx",
-                                                    lineNumber: 104,
-                                                    columnNumber: 21
+                                                    lineNumber: 87,
+                                                    columnNumber: 19
                                                 }, this),
-                                                doc.author && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-xs opacity-70",
+                                                project.organization && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "text-sm opacity-70",
                                                     style: {
                                                         color: theme.textColor
                                                     },
-                                                    children: doc.author
+                                                    children: project.organization
                                                 }, void 0, false, {
                                                     fileName: "[project]/app/proyectos/page.tsx",
-                                                    lineNumber: 111,
-                                                    columnNumber: 23
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex-1",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "text-xs",
-                                                            style: {
-                                                                color: theme.textColor
-                                                            },
-                                                            children: isExpanded ? doc.summary : `${(doc.summary || "").slice(0, 100)}...`
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/app/proyectos/page.tsx",
-                                                            lineNumber: 117,
-                                                            columnNumber: 23
-                                                        }, this),
-                                                        isExpanded && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: "mt-3 space-y-2 text-xs opacity-70",
-                                                            style: {
-                                                                color: theme.textColor
-                                                            },
-                                                            children: [
-                                                                doc.journal && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    children: [
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                                            children: "Revista:"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/proyectos/page.tsx",
-                                                                            lineNumber: 125,
-                                                                            columnNumber: 31
-                                                                        }, this),
-                                                                        " ",
-                                                                        doc.journal
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/proyectos/page.tsx",
-                                                                    lineNumber: 124,
-                                                                    columnNumber: 29
-                                                                }, this),
-                                                                doc.doi && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    children: [
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                                            children: "DOI:"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/proyectos/page.tsx",
-                                                                            lineNumber: 130,
-                                                                            columnNumber: 31
-                                                                        }, this),
-                                                                        " ",
-                                                                        doc.doi
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/proyectos/page.tsx",
-                                                                    lineNumber: 129,
-                                                                    columnNumber: 29
-                                                                }, this),
-                                                                doc.keywords && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    children: [
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                                            children: "Palabras clave:"
-                                                                        }, void 0, false, {
-                                                                            fileName: "[project]/app/proyectos/page.tsx",
-                                                                            lineNumber: 135,
-                                                                            columnNumber: 31
-                                                                        }, this),
-                                                                        " ",
-                                                                        doc.keywords
-                                                                    ]
-                                                                }, void 0, true, {
-                                                                    fileName: "[project]/app/proyectos/page.tsx",
-                                                                    lineNumber: 134,
-                                                                    columnNumber: 29
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/app/proyectos/page.tsx",
-                                                            lineNumber: 122,
-                                                            columnNumber: 25
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
-                                                    fileName: "[project]/app/proyectos/page.tsx",
-                                                    lineNumber: 116,
+                                                    lineNumber: 94,
                                                     columnNumber: 21
                                                 }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    style: {
+                                                        color: theme.textColor
+                                                    },
+                                                    children: project.description
+                                                }, void 0, false, {
+                                                    fileName: "[project]/app/proyectos/page.tsx",
+                                                    lineNumber: 98,
+                                                    columnNumber: 19
+                                                }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex flex-wrap gap-2 text-xs opacity-70",
+                                                    className: "flex flex-wrap gap-2 text-sm opacity-70",
                                                     children: [
-                                                        doc.date && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            children: doc.date
+                                                        project.date && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            children: project.date
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/proyectos/page.tsx",
-                                                            lineNumber: 143,
-                                                            columnNumber: 36
+                                                            lineNumber: 100,
+                                                            columnNumber: 38
                                                         }, this),
-                                                        doc.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        project.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: "•"
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/proyectos/page.tsx",
-                                                            lineNumber: 144,
-                                                            columnNumber: 39
+                                                            lineNumber: 101,
+                                                            columnNumber: 41
                                                         }, this),
-                                                        doc.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            children: doc.country
+                                                        project.country && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            children: project.country
                                                         }, void 0, false, {
                                                             fileName: "[project]/app/proyectos/page.tsx",
-                                                            lineNumber: 145,
-                                                            columnNumber: 39
+                                                            lineNumber: 102,
+                                                            columnNumber: 41
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/app/proyectos/page.tsx",
-                                                    lineNumber: 142,
-                                                    columnNumber: 21
+                                                    lineNumber: 99,
+                                                    columnNumber: 19
                                                 }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "flex gap-2 mt-auto pt-2",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                            onClick: ()=>toggleCard(doc.id),
-                                                            className: "flex items-center gap-1 px-3 py-1.5 rounded-sm text-sm font-medium transition-all",
-                                                            style: {
-                                                                backgroundColor: `${theme.primaryColor}15`,
-                                                                color: theme.primaryColor
-                                                            },
-                                                            children: isExpanded ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
-                                                                children: [
-                                                                    "Ver menos ",
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$up$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronUp$3e$__["ChevronUp"], {
-                                                                        size: 16
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/app/proyectos/page.tsx",
-                                                                        lineNumber: 158,
-                                                                        columnNumber: 39
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
-                                                                children: [
-                                                                    "Leer más ",
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
-                                                                        size: 16
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/app/proyectos/page.tsx",
-                                                                        lineNumber: 160,
-                                                                        columnNumber: 38
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true)
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/app/proyectos/page.tsx",
-                                                            lineNumber: 149,
-                                                            columnNumber: 23
-                                                        }, this),
-                                                        doc.link && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                                            href: doc.link,
-                                                            target: "_blank",
-                                                            rel: "noopener noreferrer",
-                                                            className: "inline-block px-3 py-1.5 rounded-sm text-sm font-medium transition-all hover:opacity-80",
-                                                            style: {
-                                                                backgroundColor: theme.vibrantColor,
-                                                                color: "#fff"
-                                                            },
-                                                            children: "Ver artículo"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/app/proyectos/page.tsx",
-                                                            lineNumber: 165,
-                                                            columnNumber: 25
-                                                        }, this)
-                                                    ]
-                                                }, void 0, true, {
+                                                project.link && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
+                                                    href: project.link,
+                                                    target: "_blank",
+                                                    rel: "noopener noreferrer",
+                                                    className: "inline-block px-4 py-2 rounded-sm font-medium transition-all hover:opacity-80",
+                                                    style: {
+                                                        backgroundColor: theme.vibrantColor,
+                                                        color: "#fff"
+                                                    },
+                                                    children: "Ver proyecto"
+                                                }, void 0, false, {
                                                     fileName: "[project]/app/proyectos/page.tsx",
-                                                    lineNumber: 148,
+                                                    lineNumber: 105,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/app/proyectos/page.tsx",
-                                            lineNumber: 103,
-                                            columnNumber: 19
+                                            lineNumber: 86,
+                                            columnNumber: 17
                                         }, this)
                                     ]
-                                }, doc.id, true, {
+                                }, project.id, true, {
                                     fileName: "[project]/app/proyectos/page.tsx",
-                                    lineNumber: 95,
-                                    columnNumber: 17
-                                }, this);
-                            })
+                                    lineNumber: 74,
+                                    columnNumber: 15
+                                }, this))
                         }, void 0, false, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 91,
+                            lineNumber: 72,
                             columnNumber: 11
                         }, this),
-                        filteredDocuments.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        filteredProjects.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "text-center py-12",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                 className: "text-lg opacity-60",
                                 style: {
                                     color: theme.textColor
                                 },
-                                children: "No hay documentos en esta categoría"
+                                children: "No hay proyectos en esta categoría"
                             }, void 0, false, {
                                 fileName: "[project]/app/proyectos/page.tsx",
-                                lineNumber: 187,
+                                lineNumber: 122,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 186,
+                            lineNumber: 121,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1233,14 +1091,14 @@ function ProduccionPage() {
                                             fontFamily: theme.headingFont,
                                             color: theme.primaryColor
                                         },
-                                        children: "¿Quieres que tu texto aparezca en nuestra página?"
+                                        children: "¿Quieres que tu proyecto aparezca en nuestra página?"
                                     }, void 0, false, {
                                         fileName: "[project]/app/proyectos/page.tsx",
-                                        lineNumber: 202,
+                                        lineNumber: 137,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                        href: "mailto:jppinop@eafit.edu.co?subject=Publicación de texto en Red Internacional de Literatura Aplicada",
+                                        href: "mailto:jppinop@eafit.edu.co?subject=Publicación de proyecto en Red Internacional de Literatura Aplicada",
                                         className: "inline-block mt-4 px-8 py-3 text-base font-medium rounded-sm transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-sm hover:shadow-md",
                                         style: {
                                             backgroundColor: theme.primaryColor,
@@ -1249,29 +1107,29 @@ function ProduccionPage() {
                                         children: "Haz clic aquí"
                                     }, void 0, false, {
                                         fileName: "[project]/app/proyectos/page.tsx",
-                                        lineNumber: 208,
+                                        lineNumber: 143,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/proyectos/page.tsx",
-                                lineNumber: 201,
+                                lineNumber: 136,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 194,
+                            lineNumber: 129,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/proyectos/page.tsx",
-                    lineNumber: 47,
+                    lineNumber: 28,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/proyectos/page.tsx",
-                lineNumber: 46,
+                lineNumber: 27,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
@@ -1291,7 +1149,7 @@ function ProduccionPage() {
                             children: "CONTACTANOS"
                         }, void 0, false, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 229,
+                            lineNumber: 164,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1302,7 +1160,7 @@ function ProduccionPage() {
                             children: "¿Te interesa conocer más o hacer parte de nuestra red? Escríbenos en:"
                         }, void 0, false, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 232,
+                            lineNumber: 167,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1314,7 +1172,7 @@ function ProduccionPage() {
                             children: "jppinop@eafit.edu.co"
                         }, void 0, false, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 235,
+                            lineNumber: 170,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1324,24 +1182,24 @@ function ProduccionPage() {
                             children: "© 2025 Red Internacional de Literatura Aplicada. Todos los derechos reservados."
                         }, void 0, false, {
                             fileName: "[project]/app/proyectos/page.tsx",
-                            lineNumber: 238,
+                            lineNumber: 173,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/app/proyectos/page.tsx",
-                    lineNumber: 228,
+                    lineNumber: 163,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/app/proyectos/page.tsx",
-                lineNumber: 221,
+                lineNumber: 156,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/app/proyectos/page.tsx",
-        lineNumber: 43,
+        lineNumber: 24,
         columnNumber: 5
     }, this);
 }

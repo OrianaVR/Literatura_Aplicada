@@ -106,7 +106,7 @@ export const defaultPages: AllPages = {
         id: "1",
         name: "The Reader.org",
         organization: "The Reader Organization",
-        description: "Proyecto dedicado a la promoción de la lectura y literatura compartida.",
+        description: "Conoce una serie de proyectos que emplean la literatura en escenarios pedagógicos, terapéuticos o sociopolíticos, que dan cuenta de las posibilidades de las prácticas literarias para beneficio de individuos y comunidades.",
         date: "2024",
         country: "Reino Unido",
         link: "https://www.thereader.org.uk/",
@@ -217,7 +217,7 @@ export const defaultPages: AllPages = {
   },
   actividades: {
     title: "Actividades de la Red",
-    description: "Conoce los distintos escenarios académicos que hemos promovido o en los que hemos participado para posicionar y profundizar en las implicaciones y alcances de la literatura aplicada. ",
+    description: "Conoce los distintos escenarios académicos que hemos promovido o en los que hemos participado para posicionar y profundizar en las implicaciones y alcances de la literatura aplicada.. ",
     sections: [],
     members: [],
     media: [],

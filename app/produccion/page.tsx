@@ -3,22 +3,41 @@
 import { useTheme } from "@/components/theme-provider"
 import { useState } from "react"
 import { Navbar } from "@/components/navbar"
+import { ChevronDown, ChevronUp } from "lucide-react"
 import { useSharedContent } from "@/lib/useSharedContent"
 
-export default function ProyectosPage() {
+export default function ProduccionPage() {
   const { theme, isLoaded } = useTheme()
-  const { content: pageContent, loading } = useSharedContent("proyectos")
+  const { content: pageContent, loading } = useSharedContent("produccion")
   const [selectedCategory, setSelectedCategory] = useState<string>("")
+  const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set())
+
+  const toggleCard = (id: string) => {
+    setExpandedCards((prev) => {
+      const newSet = new Set(prev)
+      if (newSet.has(id)) {
+        newSet.delete(id)
+      } else {
+        newSet.add(id)
+      }
+      return newSet
+    })
+  }
 
   if (!isLoaded || loading) {
     return <div style={{ backgroundColor: theme?.backgroundColor || "#faf8f6", minHeight: "100vh" }} />
   }
 
-  const projects = (pageContent.items || []) as any[]
+  const documents = (pageContent.items || []) as any[]
   const categories = pageContent.categories || []
-  const filteredProjects = selectedCategory
-    ? projects.filter((p) => p.category === selectedCategory)
-    : projects
+  const sortedDocuments = [...documents].sort((a, b) => {
+    const yearA = Number.parseInt(a.date)
+    const yearB = Number.parseInt(b.date)
+    return yearB - yearA
+  })
+  const filteredDocuments = selectedCategory
+    ? sortedDocuments.filter((d) => d.category === selectedCategory)
+    : sortedDocuments
 
   return (
     <div style={{ backgroundColor: theme.backgroundColor, color: theme.textColor, fontFamily: "Space Grotesk, sans-serif" }}>
@@ -68,59 +87,105 @@ export default function ProyectosPage() {
             </div>
           )}
 
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {filteredProjects.map((project) => (
-              <div
-                key={project.id}
-                className="rounded-sm overflow-hidden border transition-all hover:shadow-lg"
-                style={{ borderColor: `${theme.primaryColor}20` }}
-              >
-                {project.image && (
-                  <img
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.name}
-                    className="w-full h-48 object-cover"
-                  />
-                )}
-                <div className="p-6 space-y-4">
-                  <h3
-                    className="text-xl font-bold"
-                    style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
-                  >
-                    {project.name}
-                  </h3>
-                  {project.organization && (
-                    <p className="text-sm opacity-70" style={{ color: theme.textColor }}>
-                      {project.organization}
-                    </p>
+          {/* Documents Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {filteredDocuments.map((doc) => {
+              const isExpanded = expandedCards.has(doc.id)
+              return (
+                <div
+                  key={doc.id}
+                  className="rounded-sm overflow-hidden border transition-all hover:shadow-lg flex flex-col"
+                  style={{ borderColor: `${theme.primaryColor}20` }}
+                >
+                  {doc.image && (
+                    <img src={doc.image || "/placeholder.svg"} alt={doc.name} className="w-full h-40 object-cover" />
                   )}
-                  <p style={{ color: theme.textColor }}>{project.description}</p>
-                  <div className="flex flex-wrap gap-2 text-sm opacity-70">
-                    {project.date && <span>{project.date}</span>}
-                    {project.country && <span>•</span>}
-                    {project.country && <span>{project.country}</span>}
-                  </div>
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block px-4 py-2 rounded-sm font-medium transition-all hover:opacity-80"
-                      style={{ backgroundColor: theme.vibrantColor, color: "#fff" }}
+                  <div className="p-4 space-y-3 flex-1 flex flex-col">
+                    <h3
+                      className="text-sm font-bold leading-tight"
+                      style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
                     >
-                      Ver proyecto
-                    </a>
-                  )}
+                      {doc.name}
+                    </h3>
+                    {doc.author && (
+                      <p className="text-xs opacity-70" style={{ color: theme.textColor }}>
+                        {doc.author}
+                      </p>
+                    )}
+
+                    <div className="flex-1">
+                      <p className="text-xs" style={{ color: theme.textColor }}>
+                        {isExpanded ? doc.summary : `${(doc.summary || "").slice(0, 100)}...`}
+                      </p>
+
+                      {isExpanded && (
+                        <div className="mt-3 space-y-2 text-xs opacity-70" style={{ color: theme.textColor }}>
+                          {doc.journal && (
+                            <p>
+                              <strong>Revista:</strong> {doc.journal}
+                            </p>
+                          )}
+                          {doc.doi && (
+                            <p>
+                              <strong>DOI:</strong> {doc.doi}
+                            </p>
+                          )}
+                          {doc.keywords && (
+                            <p>
+                              <strong>Palabras clave:</strong> {doc.keywords}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2 text-xs opacity-70">
+                      {doc.date && <span>{doc.date}</span>}
+                      {doc.country && <span>•</span>}
+                      {doc.country && <span>{doc.country}</span>}
+                    </div>
+
+                    <div className="flex gap-2 mt-auto pt-2">
+                      <button
+                        onClick={() => toggleCard(doc.id)}
+                        className="flex items-center gap-1 px-3 py-1.5 rounded-sm text-sm font-medium transition-all"
+                        style={{
+                          backgroundColor: `${theme.primaryColor}15`,
+                          color: theme.primaryColor,
+                        }}
+                      >
+                        {isExpanded ? (
+                          <>Ver menos <ChevronUp size={16} /></>
+                        ) : (
+                          <>Leer más <ChevronDown size={16} /></>
+                        )}
+                      </button>
+
+                      {doc.link && (
+                        <a
+                          href={doc.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block px-3 py-1.5 rounded-sm text-sm font-medium transition-all hover:opacity-80"
+                          style={{
+                            backgroundColor: theme.vibrantColor,
+                            color: "#fff",
+                          }}
+                        >
+                          Ver artículo
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
 
-          {filteredProjects.length === 0 && (
+          {filteredDocuments.length === 0 && (
             <div className="text-center py-12">
               <p className="text-lg opacity-60" style={{ color: theme.textColor }}>
-                No hay proyectos en esta categoría
+                No hay documentos en esta categoría
               </p>
             </div>
           )}
@@ -138,10 +203,10 @@ export default function ProyectosPage() {
                 className="font-bold mb-4 text-lg sm:text-xl md:text-3xl"
                 style={{ fontFamily: theme.headingFont, color: theme.primaryColor }}
               >
-                ¿Quieres que tu proyecto aparezca en nuestra página?
+                ¿Quieres que tu texto aparezca en nuestra página?
               </h3>
               <a
-                href="mailto:jppinop@eafit.edu.co?subject=Publicación de proyecto en Red Internacional de Literatura Aplicada"
+                href="mailto:jppinop@eafit.edu.co?subject=Publicación de texto en Red Internacional de Literatura Aplicada"
                 className="inline-block mt-4 px-8 py-3 text-base font-medium rounded-sm transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-sm hover:shadow-md"
                 style={{ backgroundColor: theme.primaryColor, color: "#fff" }}
               >
