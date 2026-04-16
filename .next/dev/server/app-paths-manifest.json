@@ -1,9 +1,6 @@
 {
   "/about/page": "app/about/page.js",
-  "/actividades/page": "app/actividades/page.js",
   "/admin/page": "app/admin/page.js",
   "/api/storage/route": "app/api/storage/route.js",
-  "/page": "app/page.js",
-  "/produccion/page": "app/produccion/page.js",
-  "/proyectos/page": "app/proyectos/page.js"
+  "/page": "app/page.js"
 }

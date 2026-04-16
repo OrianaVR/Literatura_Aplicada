@@ -1,9 +1,234 @@
 "use client"
 
 import { useTheme } from "@/components/theme-provider"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { getSharedData, setSharedData, STORAGE_KEYS } from "@/lib/storage"
 import { defaultPages, type AllPages } from "@/lib/useSharedContent"
+
+// ─── Image Upload Helper ──────────────────────────────────────────────────────
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = reject
+    reader.readAsDataURL(file)
+  })
+}
+
+// ─── Multi-Image Uploader Component ──────────────────────────────────────────
+
+interface MultiImageUploaderProps {
+  images: string[]
+  onChange: (images: string[]) => void
+  primaryColor: string
+  accentColor: string
+  vibrantColor: string
+  backgroundColor: string
+  textColor: string
+}
+
+function MultiImageUploader({
+  images,
+  onChange,
+  primaryColor,
+  accentColor,
+  vibrantColor,
+  backgroundColor,
+  textColor,
+}: MultiImageUploaderProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const [dragging, setDragging] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [urlInput, setUrlInput] = useState("")
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null)
+
+  const handleFiles = useCallback(
+    async (files: FileList | null) => {
+      if (!files || files.length === 0) return
+      setUploading(true)
+      const newImages: string[] = []
+      for (const file of Array.from(files)) {
+        if (!file.type.startsWith("image/")) continue
+        try {
+          const b64 = await fileToBase64(file)
+          newImages.push(b64)
+        } catch {
+          // skip failed files
+        }
+      }
+      onChange([...images, ...newImages])
+      setUploading(false)
+    },
+    [images, onChange]
+  )
+
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault()
+      setDragging(false)
+      handleFiles(e.dataTransfer.files)
+    },
+    [handleFiles]
+  )
+
+  const handleAddUrl = () => {
+    const trimmed = urlInput.trim()
+    if (!trimmed) return
+    onChange([...images, trimmed])
+    setUrlInput("")
+  }
+
+  const handleRemove = (idx: number) => {
+    const updated = images.filter((_, i) => i !== idx)
+    onChange(updated)
+    if (previewIndex === idx) setPreviewIndex(null)
+  }
+
+  const moveImage = (from: number, to: number) => {
+    if (to < 0 || to >= images.length) return
+    const updated = [...images]
+    const [item] = updated.splice(from, 1)
+    updated.splice(to, 0, item)
+    onChange(updated)
+  }
+
+  const borderColor = `${primaryColor}30`
+  const softBg = `${primaryColor}08`
+
+  return (
+    <div className="space-y-3">
+      <label className="block text-xs font-semibold uppercase tracking-wide" style={{ color: primaryColor }}>
+        Fotos del carrusel
+      </label>
+
+      {/* Drop zone */}
+      <div
+        className="relative border-2 border-dashed rounded-sm p-5 flex flex-col items-center justify-center gap-2 transition-all cursor-pointer"
+        style={{
+          borderColor: dragging ? primaryColor : borderColor,
+          backgroundColor: dragging ? `${primaryColor}10` : softBg,
+        }}
+        onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+        onClick={() => fileInputRef.current?.click()}
+      >
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+          onChange={(e) => handleFiles(e.target.files)}
+        />
+        <span className="text-2xl">📷</span>
+        {uploading ? (
+          <p className="text-sm opacity-60" style={{ color: textColor }}>Procesando imágenes...</p>
+        ) : (
+          <>
+            <p className="text-sm font-medium" style={{ color: primaryColor }}>
+              Arrastra fotos aquí o haz clic para seleccionar
+            </p>
+            <p className="text-xs opacity-50" style={{ color: textColor }}>
+              Puedes seleccionar varias fotos a la vez · JPG, PNG, WEBP, GIF
+            </p>
+          </>
+        )}
+      </div>
+
+      {/* URL input */}
+      <div className="flex gap-2">
+        <input
+          type="text"
+          placeholder="O pega una URL de imagen..."
+          value={urlInput}
+          onChange={(e) => setUrlInput(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleAddUrl()}
+          className="flex-1 p-2 border rounded-sm focus:outline-none text-sm"
+          style={{ borderColor, backgroundColor, color: textColor }}
+        />
+        <button
+          onClick={handleAddUrl}
+          className="px-4 py-2 rounded-sm text-sm font-medium transition-all hover:opacity-80"
+          style={{ backgroundColor: `${primaryColor}20`, color: primaryColor }}
+        >
+          Agregar
+        </button>
+      </div>
+
+      {/* Preview grid */}
+      {images.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-xs opacity-50" style={{ color: textColor }}>
+            {images.length} foto{images.length !== 1 ? "s" : ""} · Usa las flechas para reordenar
+          </p>
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+            {images.map((src, idx) => (
+              <div
+                key={idx}
+                className="relative group rounded-sm overflow-hidden border"
+                style={{ borderColor, aspectRatio: "1" }}
+              >
+                <img
+                  src={src}
+                  alt={`Foto ${idx + 1}`}
+                  className="w-full h-full object-cover cursor-pointer"
+                  onClick={() => setPreviewIndex(previewIndex === idx ? null : idx)}
+                />
+                {/* Badge de posición */}
+                <div
+                  className="absolute top-1 left-1 text-xs font-bold px-1.5 py-0.5 rounded"
+                  style={{ backgroundColor: primaryColor, color: "#fff", fontSize: "10px" }}
+                >
+                  {idx + 1}
+                </div>
+                {/* Controles hover */}
+                <div className="absolute inset-0 flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                  style={{ backgroundColor: "rgba(0,0,0,0.45)" }}>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); moveImage(idx, idx - 1) }}
+                    disabled={idx === 0}
+                    className="text-white text-xs px-1.5 py-1 rounded disabled:opacity-30 hover:bg-white/20"
+                    title="Mover izquierda"
+                  >◀</button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); handleRemove(idx) }}
+                    className="text-white text-xs px-2 py-1 rounded hover:bg-red-500"
+                    title="Eliminar"
+                  >✕</button>
+                  <button
+                    onClick={(e) => { e.stopPropagation(); moveImage(idx, idx + 1) }}
+                    disabled={idx === images.length - 1}
+                    className="text-white text-xs px-1.5 py-1 rounded disabled:opacity-30 hover:bg-white/20"
+                    title="Mover derecha"
+                  >▶</button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Expanded preview */}
+          {previewIndex !== null && images[previewIndex] && (
+            <div className="mt-2 rounded-sm overflow-hidden border" style={{ borderColor }}>
+              <img
+                src={images[previewIndex]}
+                alt={`Vista previa ${previewIndex + 1}`}
+                className="w-full max-h-72 object-contain"
+                style={{ backgroundColor: `${primaryColor}05` }}
+              />
+              <p className="text-xs text-center py-1.5 opacity-50" style={{ color: textColor }}>
+                Foto {previewIndex + 1} de {images.length} · Haz clic en la miniatura para cerrar
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ─── Main Content Editor ──────────────────────────────────────────────────────
 
 export function ContentEditor() {
   const { theme } = useTheme()
@@ -74,9 +299,19 @@ export function ContentEditor() {
     setPages({ ...pages, [selectedPage]: { ...currentPage, members } })
   }
 
-  const updateItem = (index: number, field: string, value: string) => {
+  const updateItem = (index: number, field: string, value: any) => {
     const items = [...(currentPage.items || [])] as any[]
     items[index] = { ...items[index], [field]: value }
+    setPages({ ...pages, [selectedPage]: { ...currentPage, items } })
+  }
+
+  const updateItemImages = (index: number, images: string[]) => {
+    const items = [...(currentPage.items || [])] as any[]
+    items[index] = {
+      ...items[index],
+      images,
+      image: images[0] || "",
+    }
     setPages({ ...pages, [selectedPage]: { ...currentPage, items } })
   }
 
@@ -84,6 +319,7 @@ export function ContentEditor() {
     const newItem: any = {
       id: Date.now().toString(),
       image: "",
+      images: [],
       name: "",
       description: "",
       date: new Date().getFullYear().toString(),
@@ -101,7 +337,6 @@ export function ContentEditor() {
       newItem.organization = ""
       newItem.location = ""
       newItem.participants = []
-      newItem.images = []
     } else {
       newItem.organization = ""
     }
@@ -287,9 +522,17 @@ export function ContentEditor() {
                 <input type="text" placeholder="Nombre / Título" value={item.name}
                   onChange={(e) => updateItem(i, "name", e.target.value)}
                   className="w-full p-2 border rounded-sm focus:outline-none text-sm font-semibold" style={inputStyle} />
-                <input type="text" placeholder="Imagen (URL o ruta)" value={item.image || ""}
-                  onChange={(e) => updateItem(i, "image", e.target.value)}
-                  className="w-full p-2 border rounded-sm focus:outline-none text-sm" style={inputStyle} />
+
+                {/* ── Multi-image uploader for carousel ── */}
+                <MultiImageUploader
+                  images={Array.isArray(item.images) ? item.images : (item.image ? [item.image] : [])}
+                  onChange={(imgs) => updateItemImages(i, imgs)}
+                  primaryColor={theme.primaryColor}
+                  accentColor={theme.accentColor}
+                  vibrantColor={theme.vibrantColor}
+                  backgroundColor={theme.backgroundColor}
+                  textColor={theme.textColor}
+                />
 
                 {/* Producción académica */}
                 {selectedPage === "produccion" && (

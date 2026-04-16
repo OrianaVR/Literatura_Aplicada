@@ -1289,6 +1289,373 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$useSharedContent$2e$t
 ;
 ;
 ;
+// ─── Image Upload Helper ──────────────────────────────────────────────────────
+function fileToBase64(file) {
+    return new Promise((resolve, reject)=>{
+        const reader = new FileReader();
+        reader.onload = ()=>resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+function MultiImageUploader({ images, onChange, primaryColor, accentColor, vibrantColor, backgroundColor, textColor }) {
+    const fileInputRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [dragging, setDragging] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [uploading, setUploading] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [urlInput, setUrlInput] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("");
+    const [previewIndex, setPreviewIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const handleFiles = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])(async (files)=>{
+        if (!files || files.length === 0) return;
+        setUploading(true);
+        const newImages = [];
+        for (const file of Array.from(files)){
+            if (!file.type.startsWith("image/")) continue;
+            try {
+                const b64 = await fileToBase64(file);
+                newImages.push(b64);
+            } catch  {
+            // skip failed files
+            }
+        }
+        onChange([
+            ...images,
+            ...newImages
+        ]);
+        setUploading(false);
+    }, [
+        images,
+        onChange
+    ]);
+    const handleDrop = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useCallback"])((e)=>{
+        e.preventDefault();
+        setDragging(false);
+        handleFiles(e.dataTransfer.files);
+    }, [
+        handleFiles
+    ]);
+    const handleAddUrl = ()=>{
+        const trimmed = urlInput.trim();
+        if (!trimmed) return;
+        onChange([
+            ...images,
+            trimmed
+        ]);
+        setUrlInput("");
+    };
+    const handleRemove = (idx)=>{
+        const updated = images.filter((_, i)=>i !== idx);
+        onChange(updated);
+        if (previewIndex === idx) setPreviewIndex(null);
+    };
+    const moveImage = (from, to)=>{
+        if (to < 0 || to >= images.length) return;
+        const updated = [
+            ...images
+        ];
+        const [item] = updated.splice(from, 1);
+        updated.splice(to, 0, item);
+        onChange(updated);
+    };
+    const borderColor = `${primaryColor}30`;
+    const softBg = `${primaryColor}08`;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "space-y-3",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                className: "block text-xs font-semibold uppercase tracking-wide",
+                style: {
+                    color: primaryColor
+                },
+                children: "Fotos del carrusel"
+            }, void 0, false, {
+                fileName: "[project]/components/content-editor.tsx",
+                lineNumber: 101,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "relative border-2 border-dashed rounded-sm p-5 flex flex-col items-center justify-center gap-2 transition-all cursor-pointer",
+                style: {
+                    borderColor: dragging ? primaryColor : borderColor,
+                    backgroundColor: dragging ? `${primaryColor}10` : softBg
+                },
+                onDragOver: (e)=>{
+                    e.preventDefault();
+                    setDragging(true);
+                },
+                onDragLeave: ()=>setDragging(false),
+                onDrop: handleDrop,
+                onClick: ()=>fileInputRef.current?.click(),
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                        ref: fileInputRef,
+                        type: "file",
+                        accept: "image/*",
+                        multiple: true,
+                        className: "hidden",
+                        onChange: (e)=>handleFiles(e.target.files)
+                    }, void 0, false, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 117,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                        className: "text-2xl",
+                        children: "📷"
+                    }, void 0, false, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 125,
+                        columnNumber: 9
+                    }, this),
+                    uploading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-sm opacity-60",
+                        style: {
+                            color: textColor
+                        },
+                        children: "Procesando imágenes..."
+                    }, void 0, false, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 127,
+                        columnNumber: 11
+                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-sm font-medium",
+                                style: {
+                                    color: primaryColor
+                                },
+                                children: "Arrastra fotos aquí o haz clic para seleccionar"
+                            }, void 0, false, {
+                                fileName: "[project]/components/content-editor.tsx",
+                                lineNumber: 130,
+                                columnNumber: 13
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-xs opacity-50",
+                                style: {
+                                    color: textColor
+                                },
+                                children: "Puedes seleccionar varias fotos a la vez · JPG, PNG, WEBP, GIF"
+                            }, void 0, false, {
+                                fileName: "[project]/components/content-editor.tsx",
+                                lineNumber: 133,
+                                columnNumber: 13
+                            }, this)
+                        ]
+                    }, void 0, true)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/content-editor.tsx",
+                lineNumber: 106,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "flex gap-2",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                        type: "text",
+                        placeholder: "O pega una URL de imagen...",
+                        value: urlInput,
+                        onChange: (e)=>setUrlInput(e.target.value),
+                        onKeyDown: (e)=>e.key === "Enter" && handleAddUrl(),
+                        className: "flex-1 p-2 border rounded-sm focus:outline-none text-sm",
+                        style: {
+                            borderColor,
+                            backgroundColor,
+                            color: textColor
+                        }
+                    }, void 0, false, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 142,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        onClick: handleAddUrl,
+                        className: "px-4 py-2 rounded-sm text-sm font-medium transition-all hover:opacity-80",
+                        style: {
+                            backgroundColor: `${primaryColor}20`,
+                            color: primaryColor
+                        },
+                        children: "Agregar"
+                    }, void 0, false, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 151,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/content-editor.tsx",
+                lineNumber: 141,
+                columnNumber: 7
+            }, this),
+            images.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "space-y-2",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                        className: "text-xs opacity-50",
+                        style: {
+                            color: textColor
+                        },
+                        children: [
+                            images.length,
+                            " foto",
+                            images.length !== 1 ? "s" : "",
+                            " · Usa las flechas para reordenar"
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 163,
+                        columnNumber: 11
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "grid grid-cols-3 sm:grid-cols-4 gap-2",
+                        children: images.map((src, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "relative group rounded-sm overflow-hidden border",
+                                style: {
+                                    borderColor,
+                                    aspectRatio: "1"
+                                },
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                        src: src,
+                                        alt: `Foto ${idx + 1}`,
+                                        className: "w-full h-full object-cover cursor-pointer",
+                                        onClick: ()=>setPreviewIndex(previewIndex === idx ? null : idx)
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/content-editor.tsx",
+                                        lineNumber: 173,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "absolute top-1 left-1 text-xs font-bold px-1.5 py-0.5 rounded",
+                                        style: {
+                                            backgroundColor: primaryColor,
+                                            color: "#fff",
+                                            fontSize: "10px"
+                                        },
+                                        children: idx + 1
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/content-editor.tsx",
+                                        lineNumber: 180,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "absolute inset-0 flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity",
+                                        style: {
+                                            backgroundColor: "rgba(0,0,0,0.45)"
+                                        },
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                onClick: (e)=>{
+                                                    e.stopPropagation();
+                                                    moveImage(idx, idx - 1);
+                                                },
+                                                disabled: idx === 0,
+                                                className: "text-white text-xs px-1.5 py-1 rounded disabled:opacity-30 hover:bg-white/20",
+                                                title: "Mover izquierda",
+                                                children: "◀"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/content-editor.tsx",
+                                                lineNumber: 189,
+                                                columnNumber: 19
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                onClick: (e)=>{
+                                                    e.stopPropagation();
+                                                    handleRemove(idx);
+                                                },
+                                                className: "text-white text-xs px-2 py-1 rounded hover:bg-red-500",
+                                                title: "Eliminar",
+                                                children: "✕"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/content-editor.tsx",
+                                                lineNumber: 195,
+                                                columnNumber: 19
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                onClick: (e)=>{
+                                                    e.stopPropagation();
+                                                    moveImage(idx, idx + 1);
+                                                },
+                                                disabled: idx === images.length - 1,
+                                                className: "text-white text-xs px-1.5 py-1 rounded disabled:opacity-30 hover:bg-white/20",
+                                                title: "Mover derecha",
+                                                children: "▶"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/content-editor.tsx",
+                                                lineNumber: 200,
+                                                columnNumber: 19
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/content-editor.tsx",
+                                        lineNumber: 187,
+                                        columnNumber: 17
+                                    }, this)
+                                ]
+                            }, idx, true, {
+                                fileName: "[project]/components/content-editor.tsx",
+                                lineNumber: 168,
+                                columnNumber: 15
+                            }, this))
+                    }, void 0, false, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 166,
+                        columnNumber: 11
+                    }, this),
+                    previewIndex !== null && images[previewIndex] && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "mt-2 rounded-sm overflow-hidden border",
+                        style: {
+                            borderColor
+                        },
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                src: images[previewIndex],
+                                alt: `Vista previa ${previewIndex + 1}`,
+                                className: "w-full max-h-72 object-contain",
+                                style: {
+                                    backgroundColor: `${primaryColor}05`
+                                }
+                            }, void 0, false, {
+                                fileName: "[project]/components/content-editor.tsx",
+                                lineNumber: 214,
+                                columnNumber: 15
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                className: "text-xs text-center py-1.5 opacity-50",
+                                style: {
+                                    color: textColor
+                                },
+                                children: [
+                                    "Foto ",
+                                    previewIndex + 1,
+                                    " de ",
+                                    images.length,
+                                    " · Haz clic en la miniatura para cerrar"
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/content-editor.tsx",
+                                lineNumber: 220,
+                                columnNumber: 15
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/content-editor.tsx",
+                        lineNumber: 213,
+                        columnNumber: 13
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/content-editor.tsx",
+                lineNumber: 162,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "[project]/components/content-editor.tsx",
+        lineNumber: 100,
+        columnNumber: 5
+    }, this);
+}
 function ContentEditor() {
     const { theme } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$theme$2d$provider$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useTheme"])();
     const [pages, setPages] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$useSharedContent$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["defaultPages"]);
@@ -1432,10 +1799,28 @@ function ContentEditor() {
             }
         });
     };
+    const updateItemImages = (index, images)=>{
+        const items = [
+            ...currentPage.items || []
+        ];
+        items[index] = {
+            ...items[index],
+            images,
+            image: images[0] || ""
+        };
+        setPages({
+            ...pages,
+            [selectedPage]: {
+                ...currentPage,
+                items
+            }
+        });
+    };
     const addItem = ()=>{
         const newItem = {
             id: Date.now().toString(),
             image: "",
+            images: [],
             name: "",
             description: "",
             date: new Date().getFullYear().toString(),
@@ -1453,7 +1838,6 @@ function ContentEditor() {
             newItem.organization = "";
             newItem.location = "";
             newItem.participants = [];
-            newItem.images = [];
         } else {
             newItem.organization = "";
         }
@@ -1529,12 +1913,12 @@ function ContentEditor() {
                 children: "Cargando contenido del servidor..."
             }, void 0, false, {
                 fileName: "[project]/components/content-editor.tsx",
-                lineNumber: 153,
+                lineNumber: 388,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/content-editor.tsx",
-            lineNumber: 152,
+            lineNumber: 387,
             columnNumber: 7
         }, this);
     }
@@ -1551,7 +1935,7 @@ function ContentEditor() {
                     children: "Gestor de Contenido"
                 }, void 0, false, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 161,
+                    lineNumber: 396,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1562,7 +1946,7 @@ function ContentEditor() {
                     children: "Edita el contenido de cada página"
                 }, void 0, false, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 164,
+                    lineNumber: 399,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1579,7 +1963,7 @@ function ContentEditor() {
                             children: "🌐"
                         }, void 0, false, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 171,
+                            lineNumber: 406,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1593,20 +1977,20 @@ function ContentEditor() {
                                     children: "todos los visitantes"
                                 }, void 0, false, {
                                     fileName: "[project]/components/content-editor.tsx",
-                                    lineNumber: 173,
+                                    lineNumber: 408,
                                     columnNumber: 56
                                 }, this),
                                 " del sitio."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 172,
+                            lineNumber: 407,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 169,
+                    lineNumber: 404,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1624,12 +2008,12 @@ function ContentEditor() {
                             children: pageLabels[page]
                         }, page, false, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 180,
+                            lineNumber: 415,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 178,
+                    lineNumber: 413,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1647,12 +2031,12 @@ function ContentEditor() {
                             children: getTabLabel(tab)
                         }, tab, false, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 195,
+                            lineNumber: 430,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 193,
+                    lineNumber: 428,
                     columnNumber: 9
                 }, this),
                 activeTab === "info" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1671,7 +2055,7 @@ function ContentEditor() {
                                     children: "Título Principal"
                                 }, void 0, false, {
                                     fileName: "[project]/components/content-editor.tsx",
-                                    lineNumber: 210,
+                                    lineNumber: 445,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1682,13 +2066,13 @@ function ContentEditor() {
                                     style: inputStyle
                                 }, void 0, false, {
                                     fileName: "[project]/components/content-editor.tsx",
-                                    lineNumber: 211,
+                                    lineNumber: 446,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 209,
+                            lineNumber: 444,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1701,7 +2085,7 @@ function ContentEditor() {
                                     children: "Descripción"
                                 }, void 0, false, {
                                     fileName: "[project]/components/content-editor.tsx",
-                                    lineNumber: 216,
+                                    lineNumber: 451,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -1711,19 +2095,19 @@ function ContentEditor() {
                                     style: inputStyle
                                 }, void 0, false, {
                                     fileName: "[project]/components/content-editor.tsx",
-                                    lineNumber: 217,
+                                    lineNumber: 452,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 215,
+                            lineNumber: 450,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 208,
+                    lineNumber: 443,
                     columnNumber: 11
                 }, this),
                 activeTab === "sections" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1747,7 +2131,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 229,
+                                        lineNumber: 464,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -1758,7 +2142,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 232,
+                                        lineNumber: 467,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1771,13 +2155,13 @@ function ContentEditor() {
                                         children: "Eliminar"
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 235,
+                                        lineNumber: 470,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, i, true, {
                                 fileName: "[project]/components/content-editor.tsx",
-                                lineNumber: 228,
+                                lineNumber: 463,
                                 columnNumber: 15
                             }, this)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1790,13 +2174,13 @@ function ContentEditor() {
                             children: "+ Agregar sección"
                         }, void 0, false, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 242,
+                            lineNumber: 477,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 226,
+                    lineNumber: 461,
                     columnNumber: 11
                 }, this),
                 activeTab === "members" && selectedPage === "about" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1820,7 +2204,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 255,
+                                        lineNumber: 490,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1832,7 +2216,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 258,
+                                        lineNumber: 493,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -1843,7 +2227,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 261,
+                                        lineNumber: 496,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1855,7 +2239,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 264,
+                                        lineNumber: 499,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1868,13 +2252,13 @@ function ContentEditor() {
                                         children: "Eliminar"
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 267,
+                                        lineNumber: 502,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, i, true, {
                                 fileName: "[project]/components/content-editor.tsx",
-                                lineNumber: 254,
+                                lineNumber: 489,
                                 columnNumber: 15
                             }, this)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1887,13 +2271,13 @@ function ContentEditor() {
                             children: "+ Agregar integrante"
                         }, void 0, false, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 274,
+                            lineNumber: 509,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 252,
+                    lineNumber: 487,
                     columnNumber: 11
                 }, this),
                 activeTab === "items" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1917,19 +2301,22 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 287,
+                                        lineNumber: 522,
                                         columnNumber: 17
                                     }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                        type: "text",
-                                        placeholder: "Imagen (URL o ruta)",
-                                        value: item.image || "",
-                                        onChange: (e)=>updateItem(i, "image", e.target.value),
-                                        className: "w-full p-2 border rounded-sm focus:outline-none text-sm",
-                                        style: inputStyle
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(MultiImageUploader, {
+                                        images: Array.isArray(item.images) ? item.images : item.image ? [
+                                            item.image
+                                        ] : [],
+                                        onChange: (imgs)=>updateItemImages(i, imgs),
+                                        primaryColor: theme.primaryColor,
+                                        accentColor: theme.accentColor,
+                                        vibrantColor: theme.vibrantColor,
+                                        backgroundColor: theme.backgroundColor,
+                                        textColor: theme.textColor
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 290,
+                                        lineNumber: 527,
                                         columnNumber: 17
                                     }, this),
                                     selectedPage === "produccion" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -1943,7 +2330,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 297,
+                                                lineNumber: 540,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -1954,7 +2341,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 300,
+                                                lineNumber: 543,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1966,7 +2353,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 303,
+                                                lineNumber: 546,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1978,7 +2365,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 306,
+                                                lineNumber: 549,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1990,7 +2377,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 309,
+                                                lineNumber: 552,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2002,7 +2389,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 312,
+                                                lineNumber: 555,
                                                 columnNumber: 21
                                             }, this)
                                         ]
@@ -2018,7 +2405,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 321,
+                                                lineNumber: 564,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -2029,7 +2416,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 324,
+                                                lineNumber: 567,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2041,7 +2428,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 327,
+                                                lineNumber: 570,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2053,7 +2440,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 330,
+                                                lineNumber: 573,
                                                 columnNumber: 21
                                             }, this)
                                         ]
@@ -2069,7 +2456,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 339,
+                                                lineNumber: 582,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -2080,7 +2467,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 342,
+                                                lineNumber: 585,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2092,7 +2479,7 @@ function ContentEditor() {
                                                 style: inputStyle
                                             }, void 0, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 345,
+                                                lineNumber: 588,
                                                 columnNumber: 21
                                             }, this)
                                         ]
@@ -2106,7 +2493,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 352,
+                                        lineNumber: 595,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2118,7 +2505,7 @@ function ContentEditor() {
                                         style: inputStyle
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 355,
+                                        lineNumber: 598,
                                         columnNumber: 17
                                     }, this),
                                     currentPage.categories && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2131,12 +2518,12 @@ function ContentEditor() {
                                                 children: cat
                                             }, cat, false, {
                                                 fileName: "[project]/components/content-editor.tsx",
-                                                lineNumber: 364,
+                                                lineNumber: 607,
                                                 columnNumber: 23
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 360,
+                                        lineNumber: 603,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2149,13 +2536,13 @@ function ContentEditor() {
                                         children: "Eliminar"
                                     }, void 0, false, {
                                         fileName: "[project]/components/content-editor.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 612,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, i, true, {
                                 fileName: "[project]/components/content-editor.tsx",
-                                lineNumber: 286,
+                                lineNumber: 521,
                                 columnNumber: 15
                             }, this)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2171,13 +2558,13 @@ function ContentEditor() {
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 376,
+                            lineNumber: 619,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 284,
+                    lineNumber: 519,
                     columnNumber: 11
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2188,7 +2575,7 @@ function ContentEditor() {
                             children: "⚠ Error al guardar. Verifica tu conexión."
                         }, void 0, false, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 387,
+                            lineNumber: 630,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2202,24 +2589,24 @@ function ContentEditor() {
                             children: saving ? "Guardando..." : saved ? "✓ Guardado para todos" : "Guardar Cambios para todos"
                         }, void 0, false, {
                             fileName: "[project]/components/content-editor.tsx",
-                            lineNumber: 389,
+                            lineNumber: 632,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/content-editor.tsx",
-                    lineNumber: 385,
+                    lineNumber: 628,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/content-editor.tsx",
-            lineNumber: 160,
+            lineNumber: 395,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/content-editor.tsx",
-        lineNumber: 159,
+        lineNumber: 394,
         columnNumber: 5
     }, this);
 }
