@@ -4,6 +4,8 @@ import { useTheme } from "@/components/theme-provider"
 import { useState } from "react"
 import { Navbar } from "@/components/navbar"
 import { useSharedContent } from "@/lib/useSharedContent"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
+
 
 export default function ProyectosPage() {
   const { theme, isLoaded } = useTheme()
@@ -76,13 +78,33 @@ export default function ProyectosPage() {
                 className="rounded-sm overflow-hidden border transition-all hover:shadow-lg"
                 style={{ borderColor: `${theme.primaryColor}20` }}
               >
-                {project.image && (
+            {project.images && project.images.length > 0 && (
+              <div className="relative">
+                {project.images.length === 1 ? (
                   <img
-                    src={project.image || "/placeholder.svg"}
+                    src={project.images[0] || "/placeholder.svg"}
                     alt={project.name}
                     className="w-full h-48 object-cover"
                   />
+                ) : (
+                  <Carousel className="w-full">
+                    <CarouselContent>
+                      {project.images.map((img: string, idx: number) => (
+                        <CarouselItem key={idx}>
+                          <img
+                            src={img || "/placeholder.svg"}
+                            alt={`${project.name} - ${idx + 1}`}
+                            className="w-full h-48 object-cover"
+                          />
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="left-2" />
+                    <CarouselNext className="right-2" />
+                  </Carousel>
                 )}
+              </div>
+            )}
                 <div className="p-6 space-y-4">
                   <h3
                     className="text-xl font-bold"

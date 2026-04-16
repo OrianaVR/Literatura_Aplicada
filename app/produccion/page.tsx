@@ -5,6 +5,8 @@ import { useState } from "react"
 import { Navbar } from "@/components/navbar"
 import { ChevronDown, ChevronUp } from "lucide-react"
 import { useSharedContent } from "@/lib/useSharedContent"
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
+
 
 export default function ProduccionPage() {
   const { theme, isLoaded } = useTheme()
@@ -97,9 +99,33 @@ export default function ProduccionPage() {
                   className="rounded-sm overflow-hidden border transition-all hover:shadow-lg flex flex-col"
                   style={{ borderColor: `${theme.primaryColor}20` }}
                 >
-                  {doc.image && (
-                    <img src={doc.image || "/placeholder.svg"} alt={doc.name} className="w-full h-40 object-cover" />
-                  )}
+            {doc.images && doc.images.length > 0 && (
+                          <div className="relative">
+                            {doc.images.length === 1 ? (
+                              <img
+                                src={doc.images[0] || "/placeholder.svg"}
+                                alt={doc.name}
+                                className="w-full h-48 object-cover"
+                              />
+                            ) : (
+                              <Carousel className="w-full">
+                                <CarouselContent>
+                                  {doc.images.map((img: string, idx: number) => (
+                                    <CarouselItem key={idx}>
+                                      <img
+                                        src={img || "/placeholder.svg"}
+                                        alt={`${doc.name} - ${idx + 1}`}
+                                        className="w-full h-48 object-cover"
+                                      />
+                                    </CarouselItem>
+                                  ))}
+                                </CarouselContent>
+                                <CarouselPrevious className="left-2" />
+                                <CarouselNext className="right-2" />
+                              </Carousel>
+                            )}
+                          </div>
+                        )}
                   <div className="p-4 space-y-3 flex-1 flex flex-col">
                     <h3
                       className="text-sm font-bold leading-tight"
