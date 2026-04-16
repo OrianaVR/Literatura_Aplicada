@@ -5,13 +5,50 @@ import { useState, useEffect, useRef, useCallback } from "react"
 import { getSharedData, setSharedData, STORAGE_KEYS } from "@/lib/storage"
 import { defaultPages, type AllPages } from "@/lib/useSharedContent"
 
-// ─── Image Upload Helper ──────────────────────────────────────────────────────
+// ─── Image Compression Helper ─────────────────────────────────────────────────
+// Redimensiona y comprime la imagen antes de convertir a base64
+// para no exceder el límite de almacenamiento de Redis (~1MB por valor).
 
-function fileToBase64(file: File): Promise<string> {
+const MAX_WIDTH = 1200   // px máximo
+const MAX_HEIGHT = 1200  // px máximo
+const JPEG_QUALITY = 0.75 // 75% calidad JPEG
+
+function compressImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.onload = () => resolve(reader.result as string)
     reader.onerror = reject
+    reader.onload = (e) => {
+      const img = new Image()
+      img.onerror = reject
+      img.onload = () => {
+        let { width, height } = img
+
+        // Escalar manteniendo proporción
+        if (width > MAX_WIDTH || height > MAX_HEIGHT) {
+          const ratio = Math.min(MAX_WIDTH / width, MAX_HEIGHT / height)
+          width = Math.round(width * ratio)
+          height = Math.round(height * ratio)
+        }
+
+        const canvas = document.createElement("canvas")
+        canvas.width = width
+        canvas.height = height
+        const ctx = canvas.getContext("2d")
+        if (!ctx) { reject(new Error("Canvas not supported")); return }
+        ctx.drawImage(img, 0, 0, width, height)
+
+        // Usar JPEG para fotos (menor tamaño), PNG solo si hay transparencia
+        const isPng = file.type === "image/png"
+        const dataUrl = isPng
+          ? canvas.toDataURL("image/png")
+          : canvas.toDataURL("image/jpeg", JPEG_QUALITY)
+
+        // Si png comprimido pesa más que jpeg, usar jpeg de todas formas
+        const jpeg = canvas.toDataURL("image/jpeg", JPEG_QUALITY)
+        resolve(dataUrl.length <= jpeg.length ? dataUrl : jpeg)
+      }
+      img.src = e.target?.result as string
+    }
     reader.readAsDataURL(file)
   })
 }
@@ -51,7 +88,7 @@ function MultiImageUploader({
       for (const file of Array.from(files)) {
         if (!file.type.startsWith("image/")) continue
         try {
-          const b64 = await fileToBase64(file)
+          const b64 = await compressImage(file)
           newImages.push(b64)
         } catch {
           // skip failed files
@@ -131,7 +168,7 @@ function MultiImageUploader({
               Arrastra fotos aquí o haz clic para seleccionar
             </p>
             <p className="text-xs opacity-50" style={{ color: textColor }}>
-              Puedes seleccionar varias fotos a la vez · JPG, PNG, WEBP, GIF
+              Puedes seleccionar varias fotos a la vez · JPG, PNG, WEBP · Se comprimen automáticamente
             </p>
           </>
         )}
