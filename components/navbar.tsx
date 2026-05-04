@@ -120,7 +120,7 @@ export function Navbar() {
             style={{ backgroundColor: theme.backgroundColor, fontFamily: 'Space Grotesk, sans-serif' }}
           >
             <Link href="/about" onClick={() => setIsOpen(false)} style={{ color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
-              Integrantes
+              Sobre la Red
             </Link>
             <Link href="/proyectos" onClick={() => setIsOpen(false)} style={{ color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
               Proyectos
