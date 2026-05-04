@@ -24,20 +24,20 @@ export default function Home() {
 
       <main className="min-h-screen">
         {/* Hero Section */}
-        
-        <section className="relative w-full h-screen overflow-hidden">
-          <Image
-            src="/banner-literatura.png"
-            alt="Red internacional de literatura aplicada"
-            fill
-            className="object-cover object-top"
-            priority
-            quality={100}
-          />
-        </section>
+        <section className="w-full">
+        <Image
+          src="/banner-literatura.png"
+          alt="Red internacional de literatura aplicada"
+          width={1738}
+          height={638}
+          className="w-full h-auto"
+          priority
+          quality={100}
+        />
+      </section>
 
          {/* Subtitle and Button Section */}
-        <section className="py-16 px-6">
+        <section className="py-15 px-6">
           <div className="max-w-4xl mx-auto text-center">
             <p
               className="text-xl md:text-xl leading-relaxed text-balance mb-12"

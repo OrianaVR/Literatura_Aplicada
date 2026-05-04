@@ -261,7 +261,7 @@ function Navbar() {
                                                 color: theme.textColor,
                                                 fontFamily: 'Space Grotesk, sans-serif'
                                             },
-                                            children: "Integrantes"
+                                            children: "Sobre la Red"
                                         }, void 0, false, {
                                             fileName: "[project]/components/navbar.tsx",
                                             lineNumber: 50,
@@ -421,7 +421,7 @@ function Navbar() {
                                     color: theme.textColor,
                                     fontFamily: 'Space Grotesk, sans-serif'
                                 },
-                                children: "Integrantes"
+                                children: "Sobre la Red"
                             }, void 0, false, {
                                 fileName: "[project]/components/navbar.tsx",
                                 lineNumber: 122,
@@ -608,24 +608,19 @@ function Home() {
                 className: "min-h-screen",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-                        className: "relative w-full h-screen",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "relative w-full h-full",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                src: "/banner-literatura.png",
-                                alt: "Red internacional de literatura aplicada",
-                                fill: true,
-                                className: "object-cover",
-                                priority: true
-                            }, void 0, false, {
-                                fileName: "[project]/app/page.tsx",
-                                lineNumber: 29,
-                                columnNumber: 13
-                            }, this)
+                        className: "w-full",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                            src: "/banner-literatura.png",
+                            alt: "Red internacional de literatura aplicada",
+                            width: 1738,
+                            height: 638,
+                            className: "w-full h-auto",
+                            priority: true,
+                            quality: 100
                         }, void 0, false, {
                             fileName: "[project]/app/page.tsx",
                             lineNumber: 28,
-                            columnNumber: 11
+                            columnNumber: 9
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/page.tsx",
@@ -633,7 +628,7 @@ function Home() {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-                        className: "py-16 px-6",
+                        className: "py-15 px-6",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "max-w-4xl mx-auto text-center",
                             children: [
