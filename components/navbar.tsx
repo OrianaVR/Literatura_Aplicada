@@ -48,7 +48,7 @@ export function Navbar() {
             {/* MENU NORMAL - SOLO ESCRITORIO */}
             <div className="hidden md:flex items-center gap-8" style={{ fontFamily: 'Space Grotesk, sans-serif' }}>
               <Link href="/about" className="text-sm hover:opacity-60" style={{ color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
-                Integrantes
+                Sobre la Red
               </Link>
               <Link href="/proyectos" className="text-sm hover:opacity-60" style={{ color: theme.textColor, fontFamily: 'Space Grotesk, sans-serif' }}>
                 Proyectos
