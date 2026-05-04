@@ -24,16 +24,16 @@ export default function Home() {
 
       <main className="min-h-screen">
         {/* Hero Section */}
-        <section className="relative w-full h-screen">
-          <div className="relative w-full h-full">
-            <Image
-              src="/banner-literatura.png"
-              alt="Red internacional de literatura aplicada"
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
+        
+        <section className="relative w-full h-screen overflow-hidden">
+          <Image
+            src="/banner-literatura.png"
+            alt="Red internacional de literatura aplicada"
+            fill
+            className="object-cover object-top"
+            priority
+            quality={100}
+          />
         </section>
 
          {/* Subtitle and Button Section */}
